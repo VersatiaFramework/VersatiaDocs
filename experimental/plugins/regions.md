@@ -12,7 +12,7 @@ VersatiaRegions gives a server regions of any shape, in layers: lands, then the 
 then whatever a server needs. In a layer every column of the world lies in at most one region, and
 a place inherits from the region of every layer it lies in, the innermost one winning, so a
 cemetery painted inside a land takes the land's respawn point unless it sets its own. Builders
-paint the shapes in game; the server's `regions.yml` names the regions and gives them values. Your
+add regions and paint their shapes in game; the server's `regions.yml` lists them and gives them values. Your
 plugin reads which regions a place lies in and what they say, and stops or follows players who
 cross into other regions.
 
@@ -61,7 +61,7 @@ worlds:
 A player in the cemetery respawns at its gate, one anywhere else in Vayron on the square, one
 outside every land nowhere special (`null`). The stack also tells each layer's region,
 `inLayer("lands")`, and lists them all, outermost first, in `regions`; a `Region` has its `id`, its
-`layer` and the `name` players read, from the server's messages.
+`layer` and the `name` players read, from the server's messages, its id where they give none.
 
 - **Any thread.** `at` reads a snapshot of the shapes, so it is cheap and safe off the server
   thread too; it never loads a chunk.
@@ -74,14 +74,15 @@ outside every land nowhere special (`null`). The stack also tells each layer's r
 ## Events {/* #events */}
 
 VersatiaRegions fires an event before a player walks into, or teleports to, a column whose regions
-differ from theirs, which your plugin may deny, one after anything changed a player's regions, and
-one after a builder changed the shapes:
+differ from theirs, which your plugin may deny, one after anything changed a player's regions, one
+after a builder changed the shapes, and one before each track of the regions' music:
 
 | Event | When | A listener can |
 |---|---|---|
 | `PlayerRegionChangeEvent` | before a player moves or teleports into other regions | deny it with a reason the player reads |
 | `PlayerRegionChangedEvent` | after a player's regions changed: a move, a teleport, joining, respawning, or the shapes changing under them | read `entered` and `left` |
 | `RegionShapesChangedEvent` | after a builder filled, cut or deleted regions of a layer | read which regions changed |
+| `RegionMusicStartEvent` | before a track of the [regions' music](/admin/experimental/regions/music) plays to a player | cancel it (a lobby with music of its own) or set `track` to another |
 
 Both player events carry `from` and `to`, the regions of the two columns, and `entered` and
 `left`, the regions of any layer in one and not in the other, compared by id. A denied move leaves

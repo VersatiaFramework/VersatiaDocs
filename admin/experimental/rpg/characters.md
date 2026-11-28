@@ -101,10 +101,11 @@ Without a place, players join where vanilla puts them.
 
 | Command | Does |
 |---|---|
-| `/characters lobby` | shows both places |
+| `/characters lobby` | shows both places, each set one with a click teleporting you there |
 | `/characters lobby set` | the lobby is where you stand |
 | `/characters lobby set new-accounts` | the lobby of new accounts is where you stand |
 | `/characters lobby clear [new-accounts]` | removes the place |
+| `/characters lobby tp [new-accounts]` | teleports you to the place |
 
 The commands write `plugins/VersatiaRpg-Characters/lobby.yml`, keys `location` and `new-accounts`, as
 Bukkit writes locations; `/versatia reload characters` reads a hand edit.
@@ -131,6 +132,7 @@ goes, facing where it looks, and run:
 |---|---|
 | `/characters lobby mannequin set <class>` | the mannequin of the class stands where you stand |
 | `/characters lobby mannequin clear <class>` | removes it |
+| `/characters lobby mannequin tp <class>` | teleports you to where it stands |
 
 The places go into `lobby.yml` under `mannequins`; without any, there is no selection screen and players
 choose with `/character`. The text above a mannequin is `selection.character` or `selection.free` of the

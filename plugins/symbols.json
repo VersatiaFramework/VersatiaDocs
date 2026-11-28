@@ -3079,6 +3079,14 @@
       "summary": "Why a player's regions changed."
     },
     {
+      "name": "RegionMusicStartEvent",
+      "package": "dev.versatia.regions.event",
+      "kind": "class",
+      "artifact": "VersatiaRegions",
+      "signature": "class RegionMusicStartEvent : PlayerEvent(player), Cancellable",
+      "summary": "Before VersatiaRegions plays `track` to `player`, a track the music of `regions`, the regions where they stand, names for the time of day."
+    },
+    {
       "name": "RegionShapesChangedEvent",
       "package": "dev.versatia.regions.event",
       "kind": "class",

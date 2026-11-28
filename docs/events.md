@@ -118,6 +118,7 @@ fire these, each explained in the section it links; the plugins are
 | `PlayerRegionChangeEvent`          | VersatiaRegions      | before a player moves or teleports into other regions | [Events](/experimental/plugins/regions#events) |
 | `PlayerRegionChangedEvent`         | VersatiaRegions      | after a player's regions changed               | [Events](/experimental/plugins/regions#events) |
 | `RegionShapesChangedEvent`         | VersatiaRegions      | after a builder filled, cut or deleted regions | [Events](/experimental/plugins/regions#events) |
+| `RegionMusicStartEvent`            | VersatiaRegions      | before a track of the regions' music plays     | [Events](/experimental/plugins/regions#events) |
 | `CharacterCreateEvent`              | VersatiaRpg-Characters | before a character is created in a free slot | [Events](/experimental/plugins/rpg/characters#events) |
 | `CharacterSelectEvent`              | VersatiaRpg-Characters | before a player starts playing a character | [Events](/experimental/plugins/rpg/characters#events) |
 | `CharacterCreatedEvent`             | VersatiaRpg-Characters | after a character was created | [Events](/experimental/plugins/rpg/characters#events) |
