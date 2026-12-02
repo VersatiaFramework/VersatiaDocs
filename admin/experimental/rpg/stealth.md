@@ -7,8 +7,8 @@ description: Installing VersatiaRpg-Stealth, how dark hides a player and how bri
 # VersatiaRpg-Stealth
 
 VersatiaRpg-Stealth hides players in the dark: a player whose feet are in the dark is in stealth, and
-everyone beyond the range of their locator bar dot stops seeing them. An attack, a shot or a hit taken
-shows them to everyone for a few seconds.
+everyone beyond the range of their locator bar dot stops seeing them. An attack, a shot, a hit taken or
+standing up from sneaking shows them to everyone for a few seconds.
 
 ## Installing {/* #installing */}
 
@@ -35,6 +35,18 @@ reveal:
   on-attack: true
   on-shot: true
   on-hit: true
+  on-stand-up: true
+particles:
+  enabled: true
+  vanish:
+    - {particle: white_smoke, count: 40, lift: 1.0, spread: {x: 0.3, y: 0.6, z: 0.3}, speed: 0.03}
+    - {particle: cloud, count: 20, lift: 1.0, spread: {x: 0.35, y: 0.5, z: 0.35}, speed: 0.04}
+    - {particle: poof, count: 12, lift: 1.0, spread: {x: 0.25, y: 0.4, z: 0.25}, speed: 0.02}
+  appear:
+    - {particle: white_smoke, ring: 1.3, count: 14, lift: 0.4, speed: 0.12}
+    - {particle: white_smoke, ring: 1.3, count: 14, lift: 1.0, speed: 0.12}
+    - {particle: white_smoke, ring: 1.3, count: 14, lift: 1.6, speed: 0.12}
+    - {particle: poof, count: 8, lift: 1.0, spread: {x: 0.2, y: 0.4, z: 0.2}, speed: 0.01}
 ```
 
 - `check-interval` is how often the light at every player's feet and the distances between players are
@@ -43,15 +55,38 @@ reveal:
 - `light` is the light level at a player's feet, 0 (darkest) to 15, the sky light dimmed by the time of
   day included: a player enters stealth at `hide-at-most` or darker and leaves it only at `show-at-least`
   or brighter. A light between the two changes nothing, so a flickering torch does not toggle them;
-  `show-at-least` must be greater than `hide-at-most`.
+  `show-at-least` must be greater than `hide-at-most`, and may be 16, which no light reaches. To hide every
+  player beyond the range whatever the light, write `hide-at-most: 15` and `show-at-least: 16`.
 - `min-change-interval` is the shortest time between two changes of stealth, and between two changes of
   whether one player sees another, for one walking back and forth across the edge of the range.
 - `reveal` says what shows a hidden player to everyone for `duration`, every further one starting that
   time again: `on-attack` a hit they deal (an arrow or a primed TNT counting as its source's), `on-shot`
   a shot with a bow or a crossbow or a thrown trident, `on-hit` a hit they take from a creature or its
-  projectile.
+  projectile, `on-stand-up` standing up from sneaking, so that a player who sneaked past someone in the
+  dark does not stay hidden as they stand.
 
 `/versatia reload stealth` applies a change; a new `check-interval` from the next check.
+
+## Particles {/* #particles */}
+
+The particles of `particles` in `plugins/VersatiaRpg-Stealth/config.yml` show only the player who loses sight of a
+hidden player (`vanish`) or sees them again (`appear`), around that player; others nearby may see them all along and
+see nothing. A player leaving the server or becoming a spectator shows none.
+
+- `enabled: false` turns them all off; `vanish: []` or `appear: []` one of them.
+- Each entry is a `particle`, as `/particle` names it (one that needs a colour takes `color: '#rrggbb'`, and `dust` a
+  `size` too), with a `count` (1 unless given), a `lift` above the feet in blocks (1.0 unless given), a `spread`
+  (`{x: 0.3, y: 0.5, z: 0.3}`, how far they scatter) and a `speed`.
+- With `ring: <radius>`, the `count` particles stand on a circle of that radius around the player at `lift`, drawn in
+  towards them at `speed`: three rings at 0.4, 1.0 and 1.6 make the default vapour gathering into the player.
+
+```yaml title="plugins/VersatiaRpg-Stealth/config.yml"
+particles:
+  enabled: true
+  vanish:
+    - {particle: dust, color: '#2b2b40', size: 1.5, count: 30, spread: {x: 0.3, y: 0.6, z: 0.3}}
+  appear: []
+```
 
 ## How far players are seen {/* #how-far-players-are-seen */}
 
@@ -76,6 +111,10 @@ an invisible one: in the dark they are hidden from everyone, whatever these sett
 - **The tab list**: a hidden player is also off the tab list of those who do not see them, until they are
   seen again.
 - **A player another plugin hides**, a vanish plugin say, stays hidden whatever stealth does.
+- **Every reveal counts, in stealth or not**: a player who stands up in the light cannot enter stealth
+  until `reveal.duration` has passed.
+- **Particles** show a change of sight, never of stealth: a player entering or leaving stealth in front of someone who
+  sees them all along shows that player none.
 - **Spectators** are never hidden and see everyone.
 - **The range bases are VersatiaRpg-Stealth's**: a base set with `/attribute ... base set` is replaced
   when the player joins again or at the next reload. A player keeps the last base in their data when the

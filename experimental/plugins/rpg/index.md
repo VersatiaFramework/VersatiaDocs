@@ -19,7 +19,7 @@ of a particular server, which wraps the plugins in rules of its own, in a plugin
 | [VersatiaRpg-Stats](stats.md) | the stats of players and mobs added up from the parts plugins give, vanilla attributes included | give a part of an entity's stats, read what they add up to, follow their changes |
 | [VersatiaRpg-Items](items.md) | types of items in a file, with the stats they give, what a player needs to wear or hold them, and their lore | make items of a type, keep values of your own in them, add parts of their lore and kinds of requirement |
 | [VersatiaRpg-Skills](skills.md) | a skill bar on the hotbar for the skills any plugin adds, each always on its slot, with cooldowns kept in the database | add skills, grant and revoke them, use them from code, add costs and levels through their events |
-| [VersatiaRpg-Stealth](stealth.md) | stealth: a player in the dark is hidden from everyone beyond the range of their locator bar dot, until they attack, shoot or are hit | read who is in stealth and hidden from whom, reveal a player from your own skills, stop stealth from starting |
+| [VersatiaRpg-Stealth](stealth.md) | stealth: a player in the dark is hidden from everyone beyond the range of their locator bar dot, until they attack, shoot, are hit or stand up from sneaking | read who is in stealth and hidden from whom, reveal a player from your own skills, stop stealth from starting |
 
 The plugins need nothing of each other: a server installs those it uses, and your plugin names in
 `plugin.yml` the ones it works with, as for every [plugin built on Versatia](../index.md#working-with-a-plugin).

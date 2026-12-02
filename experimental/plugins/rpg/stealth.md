@@ -7,8 +7,8 @@ description: How your plugin reads whether a player is in stealth or hidden from
 # VersatiaRpg-Stealth
 
 VersatiaRpg-Stealth hides players in the dark: a player whose feet are in the dark is in stealth, and
-everyone beyond the range of their locator bar dot stops seeing them. An attack, a shot or a hit taken
-shows them to everyone for a few seconds. It decides nothing about damage: a bonus for a hit from stealth
+everyone beyond the range of their locator bar dot stops seeing them. An attack, a shot, a hit taken or
+standing up from sneaking shows them to everyone for a few seconds. It decides nothing about damage: a bonus for a hit from stealth
 is your plugin's.
 
 :::admin
@@ -24,7 +24,7 @@ Installing VersatiaRpg-Stealth, how dark hides a player, the ranges and what rev
 |---|---|
 | start | the light at the player's feet falls to the server's `light.hide-at-most` (6 by default) or darker |
 | hidden | from every player further than vanilla's locator bar range: the smaller of the hidden player's `waypoint_transmit_range` and the viewer's `waypoint_receive_range`; vanilla brings the transmit range to 0 while a player sneaks, wears a carved pumpkin or a mob head, or is invisible |
-| reveal | a hit the player deals, a shot with a bow, a crossbow or a thrown trident, a hit they take, or your plugin's `reveal`: everyone sees them for `reveal.duration` (3 seconds by default), every further one starting that time again |
+| reveal | a hit the player deals, a shot with a bow, a crossbow or a thrown trident, a hit they take, standing up from sneaking, or your plugin's `reveal`: everyone sees them for `reveal.duration` (3 seconds by default), every further one starting that time again |
 | end | the light rises to `light.show-at-least` (8 by default), a reveal, the player leaves the server or becomes a spectator, or VersatiaRpg-Stealth stops |
 
 A player is hidden with `Player.hidePlayer`, VersatiaRpg-Stealth being the hider, so a player hidden by
@@ -100,9 +100,11 @@ player.getAttribute(Attribute.WAYPOINT_TRANSMIT_RANGE)?.addTransientModifier(clo
 | `StealthStartEvent` | before a player in the dark enters stealth | cancel it: the player stays seen, and the event fires again at the next check while it stays dark |
 | `StealthStartedEvent` | after a player entered stealth | tell them they are hidden |
 | `StealthHideEvent` | before a player in stealth is hidden from one viewer beyond the range, fired only while a plugin listens | cancel it, for a viewer who notices hidden players |
+| `StealthHiddenEvent` | after stealth hid a player from one viewer, fired only while a plugin listens | show that viewer alone how the player vanished |
+| `StealthShownEvent` | after stealth stopped hiding a player from one viewer, with `ended`, why stealth ended or null when the viewer came within range; fired only while a plugin listens | show that viewer alone how the player appeared |
 | `StealthEndedEvent` | after a player left stealth, with its `cause` | follow it, by its cause |
 
-`cause` is `LIGHT`, `ATTACK`, `SHOT`, `HIT`, `REVEALED` (your plugin's `reveal`), `QUIT` or `ENDED` (the
+`cause` is `LIGHT`, `ATTACK`, `SHOT`, `HIT`, `STAND_UP` (stopped sneaking), `REVEALED` (your plugin's `reveal`), `QUIT` or `ENDED` (the
 player became a spectator, or VersatiaRpg-Stealth stopped). Their properties are in the repository's
 [docs/events.md](https://github.com/VersatiaFramework/VersatiaRpg/blob/master/docs/events.md#versatiarpg-stealth).
 
@@ -116,6 +118,26 @@ class NoStealthInCombat(private val combat: Combat) : Listener {
     fun onStart(event: StealthStartEvent) {
         if (combat.isInCombat(event.player)) event.isCancelled = true
     }
+}
+```
+
+VersatiaRpg-Stealth shows the server's particles of vanishing and appearing itself, to that viewer alone. An effect of
+your own (a sound, a message) belongs to the viewer who lost or regained sight of the player too, never to the player's
+stealth: others nearby may see them all along.
+
+```kotlin title="Wrong: a hiss for everyone, also when nobody lost sight of the player"
+@EventHandler
+fun onStarted(event: StealthStartedEvent) {
+    // error-next-line
+    event.player.world.playSound(event.player.location, Sound.BLOCK_FIRE_EXTINGUISH, 1f, 1f)
+}
+```
+
+```kotlin title="Right"
+@EventHandler
+fun onHidden(event: StealthHiddenEvent) {
+    // fix-next-line
+    event.viewer.playSound(event.player.location, Sound.BLOCK_FIRE_EXTINGUISH, 1f, 1f)
 }
 ```
 

@@ -3547,6 +3547,10 @@
           "summary": "The player was hit by a creature or its projectile."
         },
         {
+          "name": "STAND_UP",
+          "summary": "The player stopped sneaking."
+        },
+        {
           "name": "REVEALED",
           "summary": "A plugin revealed the player (`Stealth.reveal`)."
         },
@@ -3570,12 +3574,28 @@
       "summary": "After `player` left stealth, for `cause`; everyone who could not see them sees them again."
     },
     {
+      "name": "StealthHiddenEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthHiddenEvent : Event()",
+      "summary": "After stealth hid `player` from `viewer`, who no longer sees them; fired only while a plugin listens to it."
+    },
+    {
       "name": "StealthHideEvent",
       "package": "dev.versatia.rpg.stealth.event",
       "kind": "class",
       "artifact": "VersatiaRpg-Stealth",
       "signature": "class StealthHideEvent : Event(), Cancellable",
       "summary": "Before `player`, in stealth, is hidden from `viewer`, who is beyond the range of their locator bar dot."
+    },
+    {
+      "name": "StealthShownEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthShownEvent : Event()",
+      "summary": "After stealth stopped hiding `player` from `viewer`, who sees them again unless another plugin hides them: `ended` is null when `viewer` came within range, or why stealth ended, before `StealthEndedEvent`."
     },
     {
       "name": "StealthStartEvent",
