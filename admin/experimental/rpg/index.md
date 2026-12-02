@@ -19,6 +19,7 @@ server's own plugin.
 | [VersatiaRpg-Stats](stats.md) | the stats of players and mobs added up from the parts other plugins give, vanilla attributes included, and the server's own stats | VersatiaCore |
 | [VersatiaRpg-Items](items.md) | the server's own items, with the stats they give, the level, class or stats they ask for, and their lore | VersatiaCore |
 | [VersatiaRpg-Skills](skills.md) | a skill bar on hotbar slots 1 to 6 for the skills other plugins add, used with their keys | VersatiaCore, VersatiaModule-Database |
+| [VersatiaRpg-Stealth](stealth.md) | stealth: a player in the dark is hidden from everyone beyond the range of their locator bar dot, until they attack, shoot or are hit | VersatiaCore |
 
 Each plugin is a JAR of its own, such as `VersatiaRpg-Characters.jar`, which goes
 into `plugins/` like any plugin; its page says how to set it up.

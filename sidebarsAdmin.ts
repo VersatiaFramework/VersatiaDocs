@@ -30,7 +30,7 @@ const sidebars: SidebarsConfig = {
         'experimental/chat',
         {type: 'category', label: 'VersatiaRegions', items: ['experimental/regions/index', 'experimental/regions/importing', 'experimental/regions/music']},
         'experimental/item-views',
-        {type: 'category', label: 'VersatiaRpg', items: ['experimental/rpg/index', 'experimental/rpg/characters', 'experimental/rpg/combat', 'experimental/rpg/stats', 'experimental/rpg/items', 'experimental/rpg/skills']},
+        {type: 'category', label: 'VersatiaRpg', items: ['experimental/rpg/index', 'experimental/rpg/characters', 'experimental/rpg/combat', 'experimental/rpg/stats', 'experimental/rpg/items', 'experimental/rpg/skills', 'experimental/rpg/stealth']},
       ],
     },
     'troubleshooting',

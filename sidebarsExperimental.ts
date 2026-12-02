@@ -14,7 +14,7 @@ const sidebars: SidebarsConfig = {
         'plugins/trade',
         'plugins/chat',
         'plugins/regions',
-        {type: 'category', label: 'VersatiaRpg', items: ['plugins/rpg/index', 'plugins/rpg/characters', 'plugins/rpg/combat', 'plugins/rpg/stats', 'plugins/rpg/items', 'plugins/rpg/skills']},
+        {type: 'category', label: 'VersatiaRpg', items: ['plugins/rpg/index', 'plugins/rpg/characters', 'plugins/rpg/combat', 'plugins/rpg/stats', 'plugins/rpg/items', 'plugins/rpg/skills', 'plugins/rpg/stealth']},
       ],
     },
     {

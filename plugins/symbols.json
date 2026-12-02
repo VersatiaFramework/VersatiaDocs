@@ -11,7 +11,8 @@
     "VersatiaRpg-Combat",
     "VersatiaRpg-Stats",
     "VersatiaRpg-Items",
-    "VersatiaRpg-Skills"
+    "VersatiaRpg-Skills",
+    "VersatiaRpg-Stealth"
   ],
   "symbols": [
     {
@@ -3506,6 +3507,91 @@
       "artifact": "VersatiaRpg-Stats",
       "signature": "class StatsChangedEvent : Event()",
       "summary": "After a source's part, or a reload of stats.yml, changed stats of `entity`: `changes` holds each stat that changed."
+    },
+    {
+      "name": "Stealth",
+      "package": "dev.versatia.rpg.stealth",
+      "kind": "interface",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "interface Stealth",
+      "summary": "Stealth, a bean VersatiaRpg-Stealth exposes to the plugins started after it."
+    },
+    {
+      "name": "StealthPlugin",
+      "package": "dev.versatia.rpg.stealth",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthPlugin : VersatiaPlugin()"
+    },
+    {
+      "name": "StealthEndCause",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "enum class StealthEndCause",
+      "entries": [
+        {
+          "name": "LIGHT",
+          "summary": "The light around the player reached `light.show-at-least`."
+        },
+        {
+          "name": "ATTACK",
+          "summary": "The player hit a creature."
+        },
+        {
+          "name": "SHOT",
+          "summary": "The player shot with a bow or a crossbow or threw a trident."
+        },
+        {
+          "name": "HIT",
+          "summary": "The player was hit by a creature or its projectile."
+        },
+        {
+          "name": "REVEALED",
+          "summary": "A plugin revealed the player (`Stealth.reveal`)."
+        },
+        {
+          "name": "QUIT",
+          "summary": "The player left the server."
+        },
+        {
+          "name": "ENDED",
+          "summary": "The player became a spectator, or VersatiaRpg-Stealth stopped."
+        }
+      ],
+      "summary": "Why stealth ended."
+    },
+    {
+      "name": "StealthEndedEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthEndedEvent : Event()",
+      "summary": "After `player` left stealth, for `cause`; everyone who could not see them sees them again."
+    },
+    {
+      "name": "StealthHideEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthHideEvent : Event(), Cancellable",
+      "summary": "Before `player`, in stealth, is hidden from `viewer`, who is beyond the range of their locator bar dot."
+    },
+    {
+      "name": "StealthStartEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthStartEvent : Event(), Cancellable",
+      "summary": "Before `player` enters stealth, the dark around them reaching `light.hide-at-most`."
+    },
+    {
+      "name": "StealthStartedEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthStartedEvent : Event()",
+      "summary": "After `player` entered stealth; from now on they are hidden from everyone beyond the range of their locator bar dot."
     },
     {
       "name": "ItemIdentity",
