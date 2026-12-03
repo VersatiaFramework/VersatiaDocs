@@ -159,8 +159,9 @@ override fun check(talk: Talk, value: Int): Component? {
 ```
 
 Name a class adding an action after what it does, ending in `Action` (`PayTokensAction`), one
-adding a condition after what it asks, ending in `Condition` (`HasTokensCondition`), each in the
-package of the feature it serves, and register it in a `PLUGIN_START_ONLY` function: a registration
+adding a condition after what it asks, ending in `Condition` (`HasTokensCondition`), and what a
+check plans after what it holds, starting with `Planned` (`PlannedTokens`) and keyed by its class,
+each in the package of the feature it serves, and register it in a `PLUGIN_START_ONLY` function: a registration
 made later, once the server has started, reads every dialogue again.
 
 The texts of dialogues take the [server's tags](/docs/messages/arguments#server-tags), with the
