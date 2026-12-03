@@ -65,6 +65,14 @@ too-poor: "<negative>That costs {price}."
 </CodeCard>
 </CodeCards>
 
+## In dialogues {/* #in-dialogues */}
+
+With [VersatiaNpcs](../npcs.md#adding-to-dialogues) on the server, VersatiaRpg-Economy registers the
+dialogue actions `give-money` and `take-money` and the condition `money`; the admin guide's
+[In dialogues](/admin/experimental/rpg/economy#in-dialogues) shows how a dialogue writes them. The
+[server tag](/docs/messages/arguments#server-tags) `<money:5>`, "5 coins", works in every plugin's
+texts, with or without VersatiaNpcs, and leaves the style `<money>` as it is.
+
 ## Events {/* #events */}
 
 | Event | When | A listener can |

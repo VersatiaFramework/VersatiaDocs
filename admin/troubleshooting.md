@@ -47,6 +47,12 @@ Two plugins both decide how a type, players for instance, looks in every plugin'
 one starting second stays disabled. Keep one of them, or tell their authors: the author of the one
 that should decide marks it, and then both run.
 
+### `Plugin X: The server tag "t" would be added by several beans: ...` {/* #several-server-tags */}
+
+Two plugins both add a tag such as `<item:...>` to every plugin's messages, so the one starting
+second stays disabled. Keep one of them, or tell their authors: the author of the one that should
+decide marks it, and then both run.
+
 ### Any other `Plugin X: ...` at start {/* #other-start-errors */}
 
 Messages about beans, descriptors or classes (`no bean provides`, `descriptor ... not found`,

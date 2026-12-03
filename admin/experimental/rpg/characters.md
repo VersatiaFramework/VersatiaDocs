@@ -20,6 +20,7 @@ Put `VersatiaRpg-Characters.jar` into `plugins/` and start the server:
 | VersatiaModule-Database | required | the characters' data ([Character data](#character-data)) |
 | CommandAPI | optional | `/character` and `/characters`; without it players choose no character themselves |
 | VersatiaRpg-Combat | optional | with it, nobody changes or creates a character in combat mode |
+| VersatiaNpcs | optional | with it, NPCs may wear the looks ([Skins](#skins)) and their dialogues remember per character: a player in the lobby talks to no NPC, and deleting a character deletes what its conversations left |
 
 A player who never created a character plays as on any server, in the lobby if you set one
 ([The lobby](#the-lobby)) and in the skin of the look `none` if you give one ([Skins](#skins)); nothing
@@ -200,6 +201,9 @@ class:
 
 The sentences players read when another plugin stops a character from being created or played come
 from that plugin; `play.create-denied` and `play.select-denied` are used when it gives none.
+
+The messages of every plugin, NPC dialogues included, may write `<class>`: the name of the class the
+player of the message plays, as `class:` gives it, and nothing in the lobby.
 
 ## Commands and permissions {/* #commands-and-permissions */}
 

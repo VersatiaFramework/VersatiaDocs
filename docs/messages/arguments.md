@@ -290,6 +290,38 @@ when your plugin starts, in a `PLUGIN_START_ONLY` function or the `init` block o
 messages are [checked for tags that do not exist](styles.md#tags-that-do-not-exist) once the start
 functions have run, and a tag registered later than that fails every message using it.
 
+## Tags for the whole server {/* #server-tags */}
+
+A tag on your `Text` reaches your plugin alone. When a tag belongs in the messages of every plugin,
+say an items plugin naming its items, `<item:friend_sword>`, in a quest plugin's messages and in
+an NPC's dialogue, declare a class carrying `@ServerTag` that implements `ArgumentTag`:
+
+<ExampleCard repo="VersatiaExample-Text-ServerTags" file="provider/src/main/kotlin/dev/versatia/example/servertags/ItemTag.kt" fileLabel="provider/.../ItemTag.kt">
+A provider adding the name of a Minecraft item to every plugin's texts, and a plugin that knows nothing of it writing the tag in its message.
+</ExampleCard>
+
+```kotlin
+@ServerTag("item")
+class ItemTag(private val items: Items, private val messages: Messages) : ArgumentTag {
+    override fun resolve(arguments: ArgumentQueue, context: Context, values: Arguments): Tag {
+        val id = arguments.popOr("<item> names an item: <item:friend_sword>").value()
+        require(id in items.types) { "<item:$id> names no item of items.yml" }
+        return Tag.selfClosingInserting(messages["item.$id.name"].get())
+    }
+}
+```
+
+Like a [server presentation](#server-presentations), the class is a local bean of its plugin,
+whose constructor is injected and to which `@ConditionalOnPlugin` and `@Primary` apply, in use
+from the moment the plugin's beans exist until it stops. Its name follows the rules of
+[a tag of your own](#tags-with-access-to-the-arguments); a class that is no `ArgumentTag`, or a
+name no tag may have, fails the build. Two plugins adding one name fail the start of the second
+one, unless exactly one of them is `@Primary`.
+
+In a plugin's texts its own tag wins over a server tag of the same name. A style takes no
+arguments, so a server tag written without any yields to a style of its name: with an economy
+plugin adding `<money:5>`, its style `<money>{amount}</money>` keeps working.
+
 ## Corner cases {/* #corner-cases */}
 
 - **A tag of your own is called twice per parse**, because MiniMessage reads a text in two passes.
@@ -325,4 +357,12 @@ functions have run, and a tag registered later than that fails every message usi
   implements both, have no nearest one: the server's presentations come first, in the order their
   plugins started, then yours, in the order you registered them.
 - **When the `@Primary` presentation of a type stops** and several others remain, the one whose
+  plugin started first is used.
+- **A server tag runs on any thread**, in the parse of whichever plugin shows the text, like a
+  server presentation: keep it cheap and thread-safe.
+- **Messages naming a server tag are checked at their plugin's start**: a plugin starting before
+  the one adding the tag fails on `<item:...>` as on any tag that does not exist. A plugin's
+  default messages use a server tag only of a plugin it depends on, which starts first; while
+  that plugin is stopped, texts naming its tag fail where they are shown.
+- **When the `@Primary` server tag of a name stops** and several others remain, the one whose
   plugin started first is used.

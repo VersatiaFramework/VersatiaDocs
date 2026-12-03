@@ -136,10 +136,14 @@ nodes:
 - `if` shows a choice, or takes a branch, when all its conditions hold, `unless` when none does; a
   choice whose conditions fail does not show.
 - Texts are [MiniMessage](../messages.md) with the styles of your server and two arguments,
-  `{player}` and `{npc}`.
+  `{player}` and `{npc}`, and the tags plugins add to every message of the server: `<npc:4>` writes
+  the name of the NPC numbered 4, and other plugins add tags of their own, such as `<class>` of
+  VersatiaRpg-Characters.
 
-VersatiaNpcs has these actions and conditions built in; other plugins add their own, and an
-unknown name fails the reading, listing every name there is.
+VersatiaNpcs has these actions and conditions built in; other plugins add their own, such as
+`give` and `take` of [VersatiaRpg-Items](rpg/items.md#in-dialogues) and `give-money` of
+[VersatiaRpg-Economy](rpg/economy.md#in-dialogues), and an unknown name fails the
+reading, listing every name there is.
 
 | Name | Kind | Value | Does |
 |---|---|---|---|
@@ -155,8 +159,8 @@ Dialogues are read once the server has started and at every `/versatia reload np
 none: a mistake fails the reading, naming the file and the place in it, and the dialogues read
 before stay. A node nothing leads to and an NPC speaking a dialogue that no file holds are named in
 the log. Where each player's dialogues go on and their flags are kept in the database, per player,
-or per character when a plugin of characters says so; `/npcs dialogue reset` forgets them for one
-dialogue.
+or per character with [VersatiaRpg-Characters](rpg/characters.md), where a player in the lobby talks
+to no NPC; `/npcs dialogue reset` forgets them for one dialogue.
 
 ## Files {/* #files */}
 

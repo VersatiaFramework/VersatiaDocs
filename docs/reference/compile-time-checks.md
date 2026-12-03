@@ -124,6 +124,22 @@ like any other, so the bean declaration checks apply, and the build fails when i
   (`org.bukkit.entity.Player has several server presentations while "Vault" is enabled:
   PlainPresenter, VaultPresenter; mark the one to use @Primary, or remove the others`).
 
+## Server tags {/* #server-tags */}
+
+A class carrying [`@ServerTag`](../messages/arguments.md#server-tags) is a bean like any other, so
+the bean declaration checks apply, and the build fails when it:
+
+- is no `ArgumentTag` (`ItemTag carries @ServerTag but is no ArgumentTag; implement it, as in class
+  ItemTag : ArgumentTag`);
+- names no tag (`@ServerTag("two words") on ItemTag names no tag; use letters, digits, '_' and
+  '-'`) or one starting with `versatia-`, which Versatia keeps for its own tags;
+- adds the same name as another class of the plugin, in either case, while neither or both are
+  `@Primary`, also where that happens only while some optional plugins are enabled
+  (`The server tag "gender" is added by several beans while "Characters" is enabled: GenderTag,
+  CharacterGenderTag; mark the one to use @Primary, or remove the others`).
+
+MiniMessage's own names, such as `bold`, are refused when the plugin starts.
+
 ## Enhancement annotations {/* #enhancement-annotations */}
 
 These concern authors of [custom scopes and enhancements](../internals/enhancements.md):

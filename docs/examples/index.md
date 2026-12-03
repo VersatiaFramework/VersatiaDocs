@@ -82,6 +82,9 @@ Styles: messages that name what a text is, <code>{"<positive>"}</code> and <code
 <ExampleCard repo="VersatiaExample-Text-ServerPresentations" file="provider/src/main/kotlin/dev/versatia/example/serverpresentations/PlayerCardPresenter.kt" fileLabel="provider/.../PlayerCardPresenter.kt">
 Presentations for the whole server: a provider decides how a player appears in every plugin's messages, a card on hover and <code>{"{player.rank}"}</code>, and a plugin knowing nothing of it shows both.
 </ExampleCard>
+<ExampleCard repo="VersatiaExample-Text-ServerTags" file="provider/src/main/kotlin/dev/versatia/example/servertags/ItemTag.kt" fileLabel="provider/.../ItemTag.kt">
+Tags for the whole server: a provider adds <code>{"<item:diamond>"}</code>, an item's name in the reader's language, to every plugin's texts, and a plugin knowing nothing of it writes the tag in its message.
+</ExampleCard>
 </ExampleGrid>
 
 ## Adding an example {/* #adding-an-example */}

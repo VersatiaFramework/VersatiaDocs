@@ -1,7 +1,7 @@
 ---
 title: VersatiaNpcs
 counterpart: /admin/experimental/npcs
-description: What VersatiaNpcs adds to Citizens NPCs, and how your plugin offers skins, adds actions, conditions and tags to dialogues, and listens to conversations.
+description: What VersatiaNpcs adds to Citizens NPCs, and how your plugin offers skins, adds actions and conditions to dialogues, and listens to conversations.
 ---
 
 import CodeCards, {CodeCard} from '@site/src/components/CodeCards';
@@ -145,17 +145,18 @@ adding a condition after what it asks, ending in `Condition` (`HasTokensConditio
 package of the feature it serves, and register it in a `PLUGIN_START_ONLY` function: a registration
 made later, once the server has started, reads every dialogue again.
 
-`dialogues.tag(name, tag)` adds a MiniMessage tag to the texts of every dialogue, resolved like a
-tag of [Text](/docs/messages/arguments) with the arguments `player` and `npc` in hand, such as a
-word that depends on the player. A name belongs to one plugin: registering one another plugin
-registered fails, naming that plugin, and what your plugin registered goes when it stops.
+The texts of dialogues take the [server's tags](/docs/messages/arguments#server-tags), with the
+arguments `player` and `npc` in hand: a word that depends on the player is a `@ServerTag` class of
+your plugin, which every other plugin's texts can use too. VersatiaNpcs adds `<npc:4>`, the name
+of the NPC numbered 4.
 
 ## Whose progress {/* #whose-progress */}
 
 Where a dialogue goes on and the flags it set are kept per player, in the database. A plugin of
-characters makes them per character: `dialogues.owner { characters.playedBy(it)?.id }` names the
-UUID whose progress a player's conversations use, null while they play none, which keeps them from
-talking to NPCs. One plugin of the server decides. When a character is deleted,
+characters makes them per character, as VersatiaRpg-Characters does:
+`dialogues.owner { characters.playedBy(it)?.id }` names the UUID whose progress a player's
+conversations use, null while they play none, which keeps them from talking to NPCs. One plugin of
+the server decides; a click in a window opened for another character ends the conversation. When a character is deleted,
 `dialogues.forget(account, character)` removes its progress, whether its player is online or not.
 `dialogues.open(player, npc)` starts a conversation as a right click on the NPC does.
 

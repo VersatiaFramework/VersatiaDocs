@@ -92,6 +92,10 @@ fun connect() {
   so what it leaves out stays as the server has it, the `player` style of a card's name included.
 - **A presenter is cheap and thread-safe**: it runs in every plugin's messages, chat threads
   included, so it reads what a bean keeps, never a database or a file.
+- **A tag every plugin's texts need is a server tag**: the plugin owning what it names, an items
+  plugin's `<item:friend_sword>`, declares a
+  [`@ServerTag`](../messages/arguments.md#server-tags) class named with the suffix `Tag`
+  (`ItemTag`), never a registration in every plugin; like a presenter it is cheap and thread-safe.
 - **A style of your own is named after a thing of your plugin**, `quest` or `rank`, never after a
   colour or a look, and its default ships in `styles.yml` next to `plugin.yml`. A name of two
   words is written in camel case, `questTag`.

@@ -65,6 +65,13 @@ class ClassGreeting(private val characters: Characters, private val messages: Me
 Your plugin compiles against `dev.versatia:VersatiaRpg-Characters` and names the plugin in
 `plugin.yml`, as for every [plugin built on Versatia](../index.md#working-with-a-plugin).
 
+With [VersatiaNpcs](../npcs.md#whose-progress) on the server, its dialogues keep their progress per
+character: VersatiaRpg-Characters decides whose progress a player uses, so your plugin cannot.
+
+Every plugin's texts, dialogues included, may write the [server tag](/docs/messages/arguments#server-tags)
+`<class>`: the class of the character the argument `player` plays, as players read it, and nothing
+in the lobby.
+
 ## Data of your own per character {/* #data-per-character */}
 
 A plugin that keeps something per character, a quest log or a wallet, keys it by `character.id`, never

@@ -21,6 +21,8 @@ Put `VersatiaRpg-Items.jar` into `plugins/` and start the server:
 | [VersatiaRpg-Stats](stats.md) | optional | the stats items give and require |
 | [VersatiaRpg-Characters](characters.md) | optional | the classes items require |
 | [VersatiaModule-ItemViews](../item-views.md) | optional | the lore rendered for each player, with what they miss of an item's requirements marked |
+| [VersatiaNpcs](../npcs.md) | optional | items in its dialogues ([In dialogues](#in-dialogues)) |
+| [VersatiaTrade](../trade.md) | optional | keeps items that are not `tradeable` out of trades between players |
 
 A type that gives stats without VersatiaRpg-Stats, or requires classes without VersatiaRpg-Characters,
 fails the start, naming it.
@@ -51,6 +53,8 @@ items:
 | `slot` | where it gives its stats: `hand`, `off_hand`, `head`, `chest`, `legs` or `feet`; by default the material's own slot (`head` for a helmet), else `hand` |
 | `stats` | what it adds to each stat: vanilla attributes (`minecraft:attack_damage`, `minecraft:armor`) and the stats of [VersatiaRpg-Stats](stats.md#the-servers-stats) |
 | `requires` | `level`, an experience level; `classes` of VersatiaRpg-Characters; `stats`, the least values of the stats of VersatiaRpg-Stats, counted without what items give; and the kinds other plugins add |
+| `droppable` | optional, `false` keeps players from dropping the items, and dispensers from ejecting them; a player who dies keeps them |
+| `tradeable` | optional, `false` keeps the items out of the trades of villagers and wandering traders and, with [VersatiaTrade](../trade.md), of trades between players |
 
 Each type needs its name in `plugins/VersatiaRpg-Items/messages/items.yml`, and may have a description,
 a line or a list of lines; [Editing messages](../../messages.md) explains the format:
@@ -135,6 +139,37 @@ unmetRequirement:
   accent: "<dark_red>"
 ```
 
+## In dialogues {/* #in-dialogues */}
+
+With [VersatiaNpcs](../npcs.md#dialogues) on the server, its dialogues give, take and name items. An
+item is a type of `items.yml` (`friend_sword`) or `minecraft:` and a Minecraft item (`minecraft:dirt`),
+a plain one with no data of its own; a number of them is written `{item: friend_sword, amount: 2}`.
+
+```yaml title="plugins/VersatiaNpcs/dialogues/town/smith.yml"
+start: offer
+nodes:
+  offer:
+    text: "Bring me six iron ingots and the <item:friend_sword> is yours."
+    choices:
+      - text: "Here they are"
+        if: {item: {item: minecraft:iron_ingot, amount: 6}}
+        actions:
+          - take: {item: minecraft:iron_ingot, amount: 6}
+          - give: friend_sword
+      - text: "Later"
+```
+
+| Name | Kind | Does |
+|---|---|---|
+| `give` | action | gives the player the items; refuses while their inventory has no room for them |
+| `take` | action | takes the items from the player's inventory; refuses while they hold fewer |
+| `item` | condition | holds while the player has the items in their inventory, armour aside |
+| `<item:friend_sword>` | tag | the item's name, as `item.<id>.name` of the messages gives it, or a Minecraft item's, in the player's language |
+
+A choice whose `give` or `take` refuses shows with the reason under it, `dialogue.no-room` or
+`dialogue.missing` of `plugins/VersatiaRpg-Items/messages/items.yml`, yours to word. The tag
+`<item:...>` works in the messages of every plugin too, not only in dialogues.
+
 ## Commands and permissions {/* #commands-and-permissions */}
 
 | Command | Permission | Default | Does |
@@ -143,6 +178,14 @@ unmetRequirement:
 | `/items give <player> <type> [amount] [name:value...]` | the same | operators | gives items of a type; what the inventory cannot hold drops at the player's feet |
 
 ## Corner cases {/* #corner-cases */}
+
+- **A dialogue cannot give a type whose items need parameters**: reading it fails, naming the type.
+- **`droppable` and `tradeable` restrict no container**: an item that may not be dropped or traded
+  can still be put into a chest another player opens. Both are read from the type, so a change
+  applies to the items players already hold; `locked.drop` and `locked.trade` of the messages tell
+  a player why.
+- **Each action of a choice is checked on its own**, against the inventory before the choice: a
+  choice taking one item and giving another needs room for both.
 
 - **An item whose type `items.yml` no longer has** keeps its look and gives nothing.
 - **Installing or removing the ItemViews module** needs nothing more: an item takes the lore of the

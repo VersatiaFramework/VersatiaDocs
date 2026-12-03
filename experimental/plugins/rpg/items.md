@@ -41,6 +41,9 @@ item gives only what `statsOf(item)` says, in its type's slot. `canUse(player, i
 player meets its requirements; one who does not can neither wear nor hold it. With the
 [ItemViews module](../../modules/item-views.md) on the server an item carries no lore: Items renders
 it for each player, and what they miss of its requirements in a variant the server's admin chooses.
+`items.typeOf(item)?.droppable` and `tradeable` say whether a player may drop and trade it: Items keeps
+those that may not from being dropped and out of villagers' trades and VersatiaTrade's, and a plugin
+moving items between players of its own (a mailbox, an auction) checks `tradeable` itself.
 
 ## Values of your own {/* #values-of-your-own */}
 
@@ -158,6 +161,14 @@ lore they see follows.
 - **Keep your values in the item's persistent data under your plugin's own key**
   (`NamespacedKey(plugin, "tier")`), written at `ItemCreateEvent` or by your plugin's own action, so
   that they travel with the item.
+
+## In dialogues {/* #in-dialogues */}
+
+With [VersatiaNpcs](../npcs.md#adding-to-dialogues) on the server, VersatiaRpg-Items registers the
+dialogue actions `give` and `take` and the condition `item`, for the types of `items.yml` and plain
+Minecraft items; the admin guide's
+[In dialogues](/admin/experimental/rpg/items#in-dialogues) shows how a dialogue writes them. The [server tag](/docs/messages/arguments#server-tags) `<item:friend_sword>`, the
+name of an item as players read it, works in every plugin's texts, with or without VersatiaNpcs.
 
 ## Events {/* #events */}
 

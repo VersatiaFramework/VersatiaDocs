@@ -54,6 +54,13 @@ is a class without type arguments, never `Any`, and two classes of your plugin p
 type need exactly one `@Primary`; [Server presentations](compile-time-checks.md#server-presentations)
 lists the messages.
 
+### `X carries @ServerTag but is no ArgumentTag; ...` {/* #x-carries-servertag-but-is-no-argumenttag- */}
+
+A [server tag](../messages/arguments.md#server-tags) implements `ArgumentTag` and names its tag on
+the annotation itself: `@ServerTag("item") class ItemTag : ArgumentTag`. Two classes of your
+plugin adding one name need exactly one `@Primary`; [Server tags](compile-time-checks.md#server-tags)
+lists the messages.
+
 ### `Bean name "x" is used by A, B` {/* #bean-name-x-is-used-by-a-b */}
 
 Two beans share a name (by default the decapitalised simple class name). Rename one with
@@ -236,6 +243,12 @@ Two plugins present the same type for the whole server, so the one starting seco
 disabled. Mark the one that should decide `@Primary`; the other one is then used while the
 `@Primary` one is not running. See
 [Presentations for the whole server](../messages/arguments.md#server-presentations).
+
+### `Plugin X: The server tag "t" would be added by several beans: A of Y, B of X; ...` {/* #plugin-x-the-server-tag-would-be-added-by-several-beans- */}
+
+Two plugins add the same tag to every plugin's texts, so the one starting second stays disabled.
+Mark the one that should decide `@Primary`; the other one is then used while the `@Primary` one is
+not running. See [Tags for the whole server](../messages/arguments.md#server-tags).
 
 ### `ClassCastException` when a bean from another plugin is injected {/* #classcastexception-when-a-bean-from-another-plugin-is-injected */}
 
