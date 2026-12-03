@@ -19,7 +19,7 @@ Writing such a plugin is covered by the [developer documentation](/docs).
 | let players trade, or send each other requests from a menu    | [VersatiaTrade](experimental/trade.md) and [VersatiaInteractions](experimental/interactions.md), experimental |
 | give the players' chat lines a frame and a card on the sender | [VersatiaChat](experimental/chat.md), experimental |
 | paint regions of any shape, in layers, for other plugins to read | [VersatiaRegions](experimental/regions/index.md), experimental |
-| give Citizens NPCs patrol routes and skins, drawn in game | [VersatiaNpcs](experimental/npcs.md), experimental |
+| give Citizens NPCs patrol routes, skins and dialogues, drawn in game | [VersatiaNpcs](experimental/npcs.md), experimental |
 | understand a message in the log                               | [Troubleshooting](troubleshooting.md)          |
 
 ## What Versatia is on a server {/* #what-versatia-is */}

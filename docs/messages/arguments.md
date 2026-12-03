@@ -245,6 +245,22 @@ class Welcome(private val text: Text) : Listener {
 `text.argumentNames(input)` lists the arguments a text refers to, and `text.miniMessage` is the
 plain MiniMessage instance behind it.
 
+Text your plugin reads from files of its own, such as the lines of a quest or a dialogue, is
+checked with `text.check(input)` when it is read: it fails, as `parse` would, for a tag that does
+not exist, needs no argument, and calls none of your [tags](#tags-with-access-to-the-arguments), so
+a mistake fails the start or the reload instead of a player's view, as
+[a message's would](styles.md#tags-that-do-not-exist):
+
+```kotlin
+@Value("greetings")
+var greetings = listOf("<neutral>Welcome, {player}.")
+
+@AutoInvoke(Phase.PLUGIN_RELOAD_OR_START)
+fun checkGreetings() = greetings.forEach(text::check)
+```
+
+Register your tags before the check, since it knows only those already registered.
+
 ## Tags with access to the arguments {/* #tags-with-access-to-the-arguments */}
 
 `text.tag(name) { arguments, context, values -> ... }` adds a MiniMessage tag, in angle brackets

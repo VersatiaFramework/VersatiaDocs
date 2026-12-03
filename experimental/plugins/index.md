@@ -21,7 +21,7 @@ trade, follow what happens.
 | [VersatiaTrade](trade.md) | a secure two-player trade window for items and money | deny a trade or an offered item, change how offered items look, follow how a trade ends, say which stacks are the same item |
 | [VersatiaChat](chat.md) | chat lines in a frame of their own, the channel's name in front of the sender, kept as the players' signed messages, with a card on the sender's name | stop, hide or style a line through Paper's chat events, with no dependency |
 | [VersatiaRegions](regions.md) | regions of any shape in layers, painted in game, each place inheriting from the regions around it | read the regions of a place and their values, stop or follow players crossing into other regions |
-| [VersatiaNpcs](npcs.md) | patrol routes and skins for Citizens NPCs, edited in game with a tool that shows the path an NPC will take | offer skins that builders give NPCs |
+| [VersatiaNpcs](npcs.md) | patrol routes, skins and dialogues for Citizens NPCs, edited in game with a tool that shows the path an NPC will take | offer skins that builders give NPCs, add actions and conditions to dialogues |
 | [VersatiaRpg](rpg/index.md) | an RPG engine of small plugins, one idea each: characters, a slot per class for every player, combat mode, stats, items and a skill bar | read the character a player plays, their combat mode or stats, make items of the server's types, add and grant skills, keep data per character, stop or follow what the plugins do |
 
 Their sources are in the [VersatiaInteractions](https://github.com/VersatiaFramework/VersatiaInteractions),

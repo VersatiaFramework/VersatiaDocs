@@ -3003,6 +3003,86 @@
       "signature": "class NpcsPlugin : VersatiaPlugin()"
     },
     {
+      "name": "DialogueAction",
+      "package": "dev.versatia.npcs.dialogue",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface DialogueAction<T : Any>",
+      "summary": "What a dialogue does under a name of its own, `give: friend_sword` in the `actions` of a node or a choice."
+    },
+    {
+      "name": "DialogueCondition",
+      "package": "dev.versatia.npcs.dialogue",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface DialogueCondition<T : Any>",
+      "summary": "What a dialogue asks under a name of its own, `quest: {id: landfall}` in the `if` or `unless` of a choice or a branch."
+    },
+    {
+      "name": "DialogueValue",
+      "package": "dev.versatia.npcs.dialogue",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class DialogueValue",
+      "summary": "A value of a dialogue file, at `place`, its path in the file (`nodes.greeting.choices`2`.actions`1`.give`)."
+    },
+    {
+      "name": "Dialogues",
+      "package": "dev.versatia.npcs.dialogue",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface Dialogues",
+      "summary": "The dialogues NPCs speak, from `plugins/VersatiaNpcs/dialogues/`."
+    },
+    {
+      "name": "Talk",
+      "package": "dev.versatia.npcs.dialogue",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface Talk",
+      "summary": "A conversation where an action or a condition is asked: who talks to which NPC, in which dialogue, at which node and choice."
+    },
+    {
+      "name": "DeniableDialogueEvent",
+      "package": "dev.versatia.npcs.event",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "abstract class DeniableDialogueEvent : Event(), Cancellable",
+      "summary": "A dialogue event another plugin may `deny`, such as a combat tag or a rule of a server: what it announces does not happen, and the player reads `reason`, a whole sentence from the denying plugin's messages, or VersatiaNpcs' own sentence when a plugin cancels the event without one."
+    },
+    {
+      "name": "DialogueChoiceMadeEvent",
+      "package": "dev.versatia.npcs.event",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class DialogueChoiceMadeEvent",
+      "summary": "After the actions of `choice` of `node` ran: `next` is the node it leads to, null when the conversation ends with it."
+    },
+    {
+      "name": "DialogueChooseEvent",
+      "package": "dev.versatia.npcs.event",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class DialogueChooseEvent",
+      "summary": "Before the actions of `choice` of `node` run, once `player` clicked it and none of its actions refused."
+    },
+    {
+      "name": "DialogueEndedEvent",
+      "package": "dev.versatia.npcs.event",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class DialogueEndedEvent : Event()",
+      "summary": "After the conversation of `player` with `npc` in `dialogue` ended at `node`, the last node shown, for `cause`."
+    },
+    {
+      "name": "DialogueStartEvent",
+      "package": "dev.versatia.npcs.event",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class DialogueStartEvent : DeniableDialogueEvent()",
+      "summary": "Before `player` starts talking to `npc` in `dialogue`, the id of its file, at `node`, where their last checkpoint or the dialogue's `start` leads."
+    },
+    {
       "name": "NpcSkinSource",
       "package": "dev.versatia.npcs.skin",
       "kind": "interface",

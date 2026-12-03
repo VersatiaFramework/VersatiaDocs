@@ -1,16 +1,16 @@
 ---
 title: VersatiaNpcs
 counterpart: /experimental/plugins/npcs
-description: Installing VersatiaNpcs, editing Citizens NPCs in game with its tool, drawing their patrol routes and giving them skins from skins.yml or another plugin.
+description: Installing VersatiaNpcs, editing Citizens NPCs in game with its tool, drawing their patrol routes, giving them skins and writing the dialogues they speak.
 ---
 
 # VersatiaNpcs
 
 VersatiaNpcs adds to [Citizens](https://citizensnpcs.co/) NPCs what you build a world with: an NPC
 walks the points of its route round and round, you draw the route in game with a tool that shows
-every point and the path the NPC will really take, and an NPC wears a skin you choose by name, from
-`skins.yml` or from another plugin, such as the looks of a class. Citizens keeps the NPCs
-themselves.
+every point and the path the NPC will really take, an NPC wears a skin you choose by name, from
+`skins.yml` or from another plugin, such as the looks of a class, and it speaks a dialogue you
+write, which remembers where each player left it. Citizens keeps the NPCs themselves.
 
 ## Installing {/* #installing */}
 
@@ -20,7 +20,8 @@ Put `VersatiaNpcs-0.0.1.jar` into `plugins/` next to VersatiaCore and Citizens, 
 |---|---|---|
 | VersatiaCore | required | everything: VersatiaNpcs runs on it |
 | Citizens | required | the NPCs: a build for Minecraft 26.3, 2.0.44 or later |
-| CommandAPI | optional | `/npcs`, without which NPCs cannot be edited; routes and skins already set keep working |
+| CommandAPI | optional | `/npcs`, without which NPCs cannot be edited; routes, skins and dialogues already set keep working |
+| VersatiaModule-Database | optional | dialogues, which keep each player's progress in the database; without it no dialogue is read and the log says so |
 
 ## Editing NPCs {/* #editing-npcs */}
 
@@ -58,6 +59,9 @@ Citizens, which `/npc list` shows.
 | `/npcs look <id>` | switches whether it turns to players near it |
 | `/npcs skin set <source> <path…>` | dresses the selected NPC in a skin ([Skins](#skins)) |
 | `/npcs skin clear` | takes that skin off |
+| `/npcs dialogue set <id>` | makes the selected NPC speak a dialogue ([Dialogues](#dialogues)) |
+| `/npcs dialogue clear` | makes it speak none |
+| `/npcs dialogue reset <player> <id>` | an online player starts that dialogue anew, with every character of theirs |
 | `/npcs place` | right clicks with the tool move the selected NPC |
 | `/npcs route edit` | right clicks with the tool edit the selected NPC's route |
 | `/npcs route add [here] [position]` | adds a point at the block you look at, or where you stand with `here`, last or at a position |
@@ -86,6 +90,74 @@ signature are those mineskin.org gives for a skin's PNG file, copied whole. `/ve
 reads the file again and dresses the NPCs wearing its skins anew; a mistake fails the start or the
 reload, naming its place.
 
+## Dialogues {/* #dialogues */}
+
+A dialogue is a file of `plugins/VersatiaNpcs/dialogues/`, in folders as you like; its id is its
+path without `.yml` (`town/ferryman`). `/npcs dialogue set town/ferryman` makes the selected NPC
+speak it (the Dialogue line of its menu too), and several NPCs may speak one. A right click on the
+NPC opens a window: the NPC's name, the text of a node and its choices, which the player clicks,
+and a Goodbye button.
+
+```yaml title="plugins/VersatiaNpcs/dialogues/town/ferryman.yml"
+start:
+  - if: {flag: refused}
+    then: grumpy
+  - greeting
+nodes:
+  greeting:
+    text: |-
+      Another traveller. Where to, {player}?
+      <hint>The ferry leaves at dawn.</hint>
+    choices:
+      - text: "To the island"
+        next: island
+      - text: "Nowhere with you"
+        actions: [flag: refused]
+  island:
+    text: "Hop in, then. Come back when you need me."
+    actions: [checkpoint: back-again]
+  back-again:
+    text: "Back again? Same place?"
+    choices:
+      - text: "Yes"
+        next: island
+      - text: "Not now"
+  grumpy:
+    note: The player turned him down once
+    text: "{npc} looks the other way."
+```
+
+- `start` names the node a conversation opens at, and `next` the node a choice leads to: a node's
+  name, or a list of branches, each `if`/`unless` conditions with `then` and a node, the last one a
+  node alone, taken when no other is. A choice without `next` ends the conversation.
+- A node has a `text` and may have `choices` and `actions`, which run each time it opens. A choice
+  has a `text` and may have `next`, `if`, `unless`, `actions` and an `id`, which plugins and their
+  events see (its position from 1 otherwise). `note` is yours, for whoever reads the file.
+- `if` shows a choice, or takes a branch, when all its conditions hold, `unless` when none does; a
+  choice whose conditions fail does not show.
+- Texts are [MiniMessage](../messages.md) with the styles of your server and two arguments,
+  `{player}` and `{npc}`.
+
+VersatiaNpcs has these actions and conditions built in; other plugins add their own, and an
+unknown name fails the reading, listing every name there is.
+
+| Name | Kind | Value | Does |
+|---|---|---|---|
+| `checkpoint` | action | none, or a node | the next conversation with this dialogue opens at that node; in a choice, without a value, at the node the choice leads to |
+| `flag` | action | a name | remembers the flag for the player in this dialogue |
+| `flag` | condition | a name, or a list | holds when the player has every flag named |
+| `npc` | condition | an NPC's number, or a list | holds when the player talks to that NPC, for a dialogue several NPCs speak |
+
+A choice whose action cannot run now (an item the player lacks, for an action of another plugin)
+shows in the `negative` tone with the reason under it, and a click on it does nothing.
+
+Dialogues are read once the server has started and at every `/versatia reload npcs`, all files or
+none: a mistake fails the reading, naming the file and the place in it, and the dialogues read
+before stay. A node nothing leads to and an NPC speaking a dialogue that no file holds are named in
+the log. Where each player's dialogues go on and their flags are kept in the database, per player,
+or per character when a plugin of characters says so; `/npcs dialogue reset` forgets them for one
+dialogue.
+
 ## Files {/* #files */}
 
 ```yaml title="plugins/VersatiaNpcs/config.yml"
@@ -102,8 +174,9 @@ editor:
 stands on and `too-far-block` a point a too long leg goes through; an outline glows, seen through
 the terrain, in the colour of the dye its block is made with, unless `mark-glow` is `false`.
 
-`plugins/VersatiaNpcs/npcs.yml` holds each NPC's route and chosen skin by its number; you edit it
-with the tool, not by hand. `plugins/VersatiaNpcs/messages/npcs.yml` holds what VersatiaNpcs says,
+`plugins/VersatiaNpcs/npcs.yml` holds each NPC's route, chosen skin and dialogue by its number; you
+edit it with the tool, not by hand. `plugins/VersatiaNpcs/dialogues/` holds the dialogues you
+write ([Dialogues](#dialogues)). `plugins/VersatiaNpcs/messages/npcs.yml` holds what VersatiaNpcs says,
 yours to word and translate ([Editing messages](../messages.md)).
 
 ## Corner cases {/* #corner-cases */}
@@ -117,3 +190,9 @@ yours to word and translate ([Editing messages](../messages.md)).
   goes on in order, from the last point back to the first.
 - **Deleting an NPC with Citizens' own `/npc remove`** leaves its route in `npcs.yml`; delete NPCs
   with `/npcs delete`, which removes both.
+- **A window closed with Escape** tells the server nothing: the conversation ends when the player
+  next talks to an NPC. Only the last window shown answers a click.
+- **A reload closes every open conversation**, so no click reaches a dialogue read before.
+- **A dialogue that fails while a player talks**, through an action or a condition of a plugin that
+  stopped or failed, ends the conversation: the player reads that the NPC cannot talk now, the log
+  says why.

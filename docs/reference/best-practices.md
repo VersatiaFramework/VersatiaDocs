@@ -97,6 +97,9 @@ fun connect() {
   words is written in camel case, `questTag`.
 - **Brackets a player should read take a backslash**, `\<player>`: a tag that does not exist fails
   the load.
+- **Text read from files of your own is checked when it is read**, with
+  [`text.check(input)`](../messages/arguments.md#text-without-a-file), so a tag that does not exist
+  fails the start or the reload as it does in a message.
 
 ```yaml title="Wrong: this plugin's colours, a value highlighted by hand"
 # error-next-line

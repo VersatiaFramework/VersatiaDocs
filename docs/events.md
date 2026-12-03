@@ -119,6 +119,10 @@ fire these, each explained in the section it links; the plugins are
 | `PlayerRegionChangedEvent`         | VersatiaRegions      | after a player's regions changed               | [Events](/experimental/plugins/regions#events) |
 | `RegionShapesChangedEvent`         | VersatiaRegions      | after a builder filled, cut or deleted regions | [Events](/experimental/plugins/regions#events) |
 | `RegionMusicStartEvent`            | VersatiaRegions      | before a track of the regions' music plays     | [Events](/experimental/plugins/regions#events) |
+| `DialogueStartEvent`                | VersatiaNpcs         | before a conversation with an NPC opens        | [Events](/experimental/plugins/npcs#events) |
+| `DialogueChooseEvent`               | VersatiaNpcs         | a player clicks a choice, before its actions run | [Events](/experimental/plugins/npcs#events) |
+| `DialogueChoiceMadeEvent`           | VersatiaNpcs         | after the actions of a choice ran              | [Events](/experimental/plugins/npcs#events) |
+| `DialogueEndedEvent`                | VersatiaNpcs         | after a conversation with an NPC ended         | [Events](/experimental/plugins/npcs#events) |
 | `CharacterCreateEvent`              | VersatiaRpg-Characters | before a character is created in a free slot | [Events](/experimental/plugins/rpg/characters#events) |
 | `CharacterSelectEvent`              | VersatiaRpg-Characters | before a player starts playing a character | [Events](/experimental/plugins/rpg/characters#events) |
 | `CharacterCreatedEvent`             | VersatiaRpg-Characters | after a character was created | [Events](/experimental/plugins/rpg/characters#events) |
