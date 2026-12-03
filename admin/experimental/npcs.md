@@ -155,6 +155,7 @@ reading, listing every name there is.
 |---|---|---|---|
 | `checkpoint` | action | none, or a node | the next conversation with this NPC in this dialogue opens at that node; in a choice, without a value, at the node the choice leads to |
 | `flag` | action | a name | remembers the flag for the player in this dialogue with this NPC |
+| `experience` | action | a number above 0 | gives the player that many experience points (`experience: 15`) |
 | `flag` | condition | a name, or a list | holds when the player has every flag named, in this dialogue with this NPC |
 | `npc` | condition | an NPC's number, or a list | holds when the player talks to that NPC, for a dialogue several NPCs speak |
 
