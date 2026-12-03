@@ -1,7 +1,7 @@
 ---
 title: VersatiaRpg-Items
 counterpart: /experimental/plugins/rpg/items
-description: Installing VersatiaRpg-Items, the types of items of items.yml with their stats and requirements, the layout of their lore, and the /items command.
+description: Installing VersatiaRpg-Items, the types of items of items.yml with their looks, parameters, stats and requirements, the layout of their lore, and the /items command.
 ---
 
 # VersatiaRpg-Items
@@ -46,6 +46,8 @@ items:
 |---|---|
 | `material` | the Minecraft item it is made of; its own attributes are gone, so give it everything it should give, its attack speed too |
 | `model` | optional, a model of the server's resource pack |
+| `equipment` | optional, for a type worn on the body: an equipment of the server's resource pack, shown on the body in place of the material's own |
+| `parameters` | optional, the names of the values an item is made with: `required` those every item has, `optional` those it may have; see [Parameters](#parameters) |
 | `slot` | where it gives its stats: `hand`, `off_hand`, `head`, `chest`, `legs` or `feet`; by default the material's own slot (`head` for a helmet), else `hand` |
 | `stats` | what it adds to each stat: vanilla attributes (`minecraft:attack_damage`, `minecraft:armor`) and the stats of [VersatiaRpg-Stats](stats.md#the-servers-stats) |
 | `requires` | `level`, an experience level; `classes` of VersatiaRpg-Characters; `stats`, the least values of the stats of VersatiaRpg-Stats, counted without what items give; and the kinds other plugins add |
@@ -63,6 +65,26 @@ item:
 
 `/versatia reload items` applies a change: items in players' inventories take their new look at once,
 those in chests when one is opened.
+
+## Parameters {/* #parameters */}
+
+A type's `model` and `equipment` may name its parameters as `{name}`, so that one type shows the look of
+each item's own values, such as its upgrade level:
+
+```yaml title="plugins/VersatiaRpg-Items/items.yml"
+items:
+  shadow_helmet_1:
+    material: leather_helmet
+    model: shadow:light_1_helmet_{upgradeLevel}
+    equipment: shadow:light_1_{upgradeLevel}
+    parameters:
+      required: [upgradeLevel]
+```
+
+`/items give Steve shadow_helmet_1 upgradeLevel:8` gives one with the model
+`shadow:light_1_helmet_8` and the equipment `shadow:light_1_8`, which the resource pack holds. A value
+is lower-case letters, digits, `_`, `-` or `.`. A model or equipment naming an optional parameter an item
+was made without is left out, and the item shows its material's own.
 
 ## Requirements {/* #requirements */}
 
@@ -118,7 +140,7 @@ unmetRequirement:
 | Command | Permission | Default | Does |
 |---|---|---|---|
 | `/items list` | `versatia.items.command.items` | operators | lists the types of `items.yml` |
-| `/items give <player> <type> [amount]` | the same | operators | gives items of a type; what the inventory cannot hold drops at the player's feet |
+| `/items give <player> <type> [amount] [name:value...]` | the same | operators | gives items of a type; what the inventory cannot hold drops at the player's feet |
 
 ## Corner cases {/* #corner-cases */}
 

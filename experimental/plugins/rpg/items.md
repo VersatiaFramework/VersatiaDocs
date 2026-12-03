@@ -32,7 +32,10 @@ class Rewards(private val items: Items) {
 }
 ```
 
-An item keeps the id of its type in its data; its name, lore, model and material follow the type and are
+An item keeps the id of its type in its data, and the values of the type's parameters it was made with
+(`items.create("shadow_helmet_1", 1, mapOf("upgradeLevel" to "8"))`), which fill its model and equipment and
+`items.parametersOf(item)` reads (`{upgradeLevel=8}`);
+its name, lore, model and material follow the type and are
 given again whenever the item is touched. Its material's own attributes are gone, their effect too: the
 item gives only what `statsOf(item)` says, in its type's slot. `canUse(player, item)` tells whether the
 player meets its requirements; one who does not can neither wear nor hold it. With the
