@@ -100,6 +100,7 @@ player.getAttribute(Attribute.WAYPOINT_TRANSMIT_RANGE)?.addTransientModifier(clo
 | `StealthStartEvent` | before a player in the dark enters stealth | cancel it: the player stays seen, and the event fires again at the next check while it stays dark |
 | `StealthStartedEvent` | after a player entered stealth | tell them they are hidden |
 | `StealthHideEvent` | before a player in stealth is hidden from one viewer beyond the range, fired only while a plugin listens | cancel it, for a viewer who notices hidden players |
+| `StealthCreatureHideEvent` | before a creature is kept from targeting a player in stealth beyond their transmit range, or loses them, fired only while a plugin listens | cancel it, for a creature that notices hidden players (a boss) |
 | `StealthHiddenEvent` | after stealth hid a player from one viewer, fired only while a plugin listens | show that viewer alone how the player vanished |
 | `StealthShownEvent` | after stealth stopped hiding a player from one viewer, with `ended`, why stealth ended or null when the viewer came within range; fired only while a plugin listens | show that viewer alone how the player appeared |
 | `StealthEndedEvent` | after a player left stealth, with its `cause` | follow it, by its cause |
@@ -146,4 +147,5 @@ fun onHidden(event: StealthHiddenEvent) {
 - **Light and distances are checked** every `check-interval` of the server's settings (250 ms by default),
   so stealth starts and ends that much after the light changes; a reveal is at once.
 - **`isHidden`** answers for stealth only: a player another plugin hides is not hidden by stealth.
-- **Only players** enter stealth and are hidden; creatures still see and target a hidden player.
+- **Only players** enter stealth. With the server's `hide-from-creatures`, a creature does not target a player in stealth
+  beyond their transmit range and loses one it chases; a target your plugin sets with `mob.target` stays.

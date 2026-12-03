@@ -142,6 +142,7 @@ fire these, each explained in the section it links; the plugins are
 | `StealthStartEvent`                 | VersatiaRpg-Stealth    | before a player in the dark enters stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthStartedEvent`               | VersatiaRpg-Stealth    | after a player entered stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthHideEvent`                  | VersatiaRpg-Stealth    | before a player in stealth is hidden from one viewer | [Events](/experimental/plugins/rpg/stealth#events) |
+| `StealthCreatureHideEvent`          | VersatiaRpg-Stealth    | before a creature is kept from targeting a player in stealth, or loses them | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthHiddenEvent`                | VersatiaRpg-Stealth    | after stealth hid a player from one viewer | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthShownEvent`                 | VersatiaRpg-Stealth    | after stealth stopped hiding a player from one viewer | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthEndedEvent`                 | VersatiaRpg-Stealth    | after a player left stealth | [Events](/experimental/plugins/rpg/stealth#events) |

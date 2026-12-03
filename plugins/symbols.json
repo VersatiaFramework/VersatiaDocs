@@ -3524,6 +3524,14 @@
       "signature": "class StealthPlugin : VersatiaPlugin()"
     },
     {
+      "name": "StealthCreatureHideEvent",
+      "package": "dev.versatia.rpg.stealth.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Stealth",
+      "signature": "class StealthCreatureHideEvent : Event(), Cancellable",
+      "summary": "Before `creature` is kept from targeting `player`, who is in stealth beyond their transmit range from it, or loses them as its target."
+    },
+    {
       "name": "StealthEndCause",
       "package": "dev.versatia.rpg.stealth.event",
       "kind": "enum",

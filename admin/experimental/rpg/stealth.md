@@ -29,6 +29,7 @@ range:
   transmit-base: 60000000
   receive-base: 60000000
   crouch-modifier: -1.0
+hide-from-creatures: true
 min-change-interval: 1s
 reveal:
   duration: 3s
@@ -57,6 +58,9 @@ particles:
   or brighter. A light between the two changes nothing, so a flickering torch does not toggle them;
   `show-at-least` must be greater than `hide-at-most`, and may be 16, which no light reaches. To hide every
   player beyond the range whatever the light, write `hide-at-most: 15` and `show-at-least: 16`.
+- `hide-from-creatures` hides players in stealth from creatures too: a creature does not attack a player in stealth
+  beyond the range, and one already chasing them loses them at the next check. Creatures have no locator bar, so the
+  range is the hidden player's transmit range alone; sneaking, a worn head or invisibility shrink it as for players.
 - `min-change-interval` is the shortest time between two changes of stealth, and between two changes of
   whether one player sees another, for one walking back and forth across the edge of the range.
 - `reveal` says what shows a hidden player to everyone for `duration`, every further one starting that
@@ -121,4 +125,5 @@ an invisible one: in the dark they are hidden from everyone, whatever these sett
   plugin is removed: set both to `60000000` and reload first.
 - **A reload** keeps who is in stealth and from whom they are hidden; new thresholds apply from the next
   check.
-- **Only players** enter stealth; creatures still see and target a hidden player.
+- **Only players** enter stealth. A creature the hidden player hits or shoots, or which hits them, sees them again, since
+  that reveals them; the warden still follows vibrations and smell.
