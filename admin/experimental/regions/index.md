@@ -88,11 +88,12 @@ someone edits its area; the others, those edited earlier included, show their bo
 | right click | adds the column clicked, with a line from the last one you added |
 | Shift + right click | adds a column starting a new line |
 | left click | removes the column clicked from the outline, a column of the saved border too |
-| Shift + left click | removes the lines through the column clicked; on the saved border, the column alone |
+| Shift + left click | removes the lines through the column clicked; on the saved border, its straight side through the column, stepped or not (a slope of one column up for every two across is a side too), keeping the corners where other sides go on |
 | swap-hands key (F) | writes the outline as the region's new shape, wherever you look |
 
-A click into the air reaches the block you look at, up to 128 blocks away; holding a button draws
-or removes as you sweep. The brush breaks and uses nothing, and any other item in your hand builds
+A click into the air reaches the block you look at, up to 128 blocks away, and a click on a mark
+takes the mark's column, wherever on its wall you click; holding a button draws or removes as you
+sweep. The brush breaks and uses nothing, and any other item in your hand builds
 as always. After each change the action bar tells how many columns the region would have after F
 (and how many of them lie in other regions), or that the outline encloses nothing yet. Everyone
 editing a region edits the same outline, and sees the others' changes.
@@ -136,11 +137,13 @@ colour (`editor.layer-blocks` of `config.yml`), the message naming the layers in
 Where the borders of two layers meet, the inner layer's shows. Hide them again with the message's
 click, `/regions hide`, or by editing a region.
 
-Wherever regions show, while editing too, a sign stands at the middle of each region within the
-render radius: on the column of the region nearest to the mean of its columns, where
+Wherever regions show, while editing too, a sign stands at the middle of each region within
+128 blocks (`editor.sign-radius`), farther than the borders show: on the column of the region nearest to the mean of its columns, where
 `/regions tp` takes you, so it lies in the region even where the region curves. It names the
 region and its layer (`sign` of `messages/regions.yml`, four lines), on both sides, its front
-turned to you when it appears. Only your client has it: the world holds no sign there.
+turned to you when it appears, inside a block of red glass (`editor.sign-block`) glowing red
+through the terrain, so that you find it from afar. Only your client has it: the world holds no
+sign there.
 
 ## Commands and permission {/* #commands */}
 
@@ -214,6 +217,8 @@ editor:
     - RED_STAINED_GLASS
     - PURPLE_STAINED_GLASS
     - WHITE_STAINED_GLASS
+  sign-radius: 128
+  sign-block: RED_STAINED_GLASS
 ```
 
 | Key | What it is |
@@ -225,6 +230,8 @@ editor:
 | `editor.mark-glow` | whether the marks glow, seen through the terrain, in the colour of the dye their block is made with (white for another block) |
 | `editor.draft-block`, `editor.saved-block`, `editor.existing-block` | the blocks marking the lines drawn, the saved border of the region edited and the borders of the other regions |
 | `editor.layer-blocks` | the blocks marking each layer's borders when `/regions show` shows every layer, the outermost first; with more layers than blocks, the list starts again |
+| `editor.sign-radius` | how far from a builder the regions' signs show, 1 to 512 blocks, within the builder's view distance |
+| `editor.sign-block` | the block around each sign, glowing in the colour of the dye it is made with; the glow shows as far as the server tracks display entities (`entity-tracking-range.display` of `spigot.yml`, 128 blocks by default) |
 
 The `music` keys of `config.yml` are on [Region music](music.md).
 
