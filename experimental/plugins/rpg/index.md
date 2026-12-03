@@ -19,6 +19,7 @@ of a particular server, which wraps the plugins in rules of its own, in a plugin
 | [VersatiaRpg-Stats](stats.md) | the stats of players and mobs added up from the parts plugins give, vanilla attributes included | give a part of an entity's stats, read what they add up to, follow their changes |
 | [VersatiaRpg-Items](items.md) | types of items in a file, with the stats they give, what a player needs to wear or hold them, and their lore | make items of a type, keep values of your own in them, add parts of their lore and kinds of requirement |
 | [VersatiaRpg-Skills](skills.md) | a skill bar on the hotbar for the skills any plugin adds, each always on its slot, with cooldowns kept in the database | add skills, grant and revoke them, use them from code, add costs and levels through their events |
+| [VersatiaRpg-Economy](economy.md) | money in whole coins, a wallet for every character, or for every player without characters | read, add and take a player's money, show amounts in your messages, follow every change |
 | [VersatiaRpg-Stealth](stealth.md) | stealth: a player in the dark is hidden from everyone beyond the range of their locator bar dot, until they attack, shoot, are hit or stand up from sneaking | read who is in stealth and hidden from whom, reveal a player from your own skills, stop stealth from starting |
 
 The plugins need nothing of each other: a server installs those it uses, and your plugin names in
@@ -36,8 +37,8 @@ server admin guide.
 ## Plugins that work together {/* #plugins-that-work-together */}
 
 The plugins go from the most general to the most specific: VersatiaRpg-Combat, VersatiaRpg-Stats and
-VersatiaRpg-Stealth make sense on any server, VersatiaRpg-Characters builds on them, VersatiaRpg-Items and VersatiaRpg-Skills
-on those, and a server's own plugin comes last. A
+VersatiaRpg-Stealth make sense on any server, VersatiaRpg-Characters builds on them, VersatiaRpg-Items, VersatiaRpg-Skills and
+VersatiaRpg-Economy on those, and a server's own plugin comes last. A
 plugin depends only on plugins more general than itself, never the other way round, and always softly:
 it lists them under `softdepend`, puts `@ConditionalOnPlugin` on every class naming their classes, and
 works without them. A plugin of yours takes its place in the same order.

@@ -12,6 +12,7 @@
     "VersatiaRpg-Stats",
     "VersatiaRpg-Items",
     "VersatiaRpg-Skills",
+    "VersatiaRpg-Economy",
     "VersatiaRpg-Stealth"
   ],
   "symbols": [
@@ -3262,6 +3263,63 @@
       "artifact": "VersatiaRpg-Combat",
       "signature": "class CombatStartedEvent : Event()",
       "summary": "After `player` entered combat mode, by a hit with `opponent`, or from code when `opponent` is null."
+    },
+    {
+      "name": "Economy",
+      "package": "dev.versatia.rpg.economy",
+      "kind": "interface",
+      "artifact": "VersatiaRpg-Economy",
+      "signature": "interface Economy",
+      "summary": "The money of the players online, in whole coins: that of the character each plays with VersatiaRpg-Characters, every character having a wallet of its own, else the player's own."
+    },
+    {
+      "name": "EconomyPlugin",
+      "package": "dev.versatia.rpg.economy",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Economy",
+      "signature": "class EconomyPlugin : VersatiaPlugin()"
+    },
+    {
+      "name": "EconomyResult",
+      "package": "dev.versatia.rpg.economy",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Economy",
+      "signature": "enum class EconomyResult",
+      "entries": [
+        {
+          "name": "DONE",
+          "summary": "The money changed."
+        },
+        {
+          "name": "NO_WALLET",
+          "summary": "The player plays no character, so they have no wallet."
+        },
+        {
+          "name": "INSUFFICIENT",
+          "summary": "A withdrawal of more than the player has; nothing was taken."
+        },
+        {
+          "name": "TOO_MUCH",
+          "summary": "The wallet cannot hold so much (more than `Long.MAX_VALUE`); nothing was added."
+        }
+      ],
+      "summary": "What became of a change of `Economy`."
+    },
+    {
+      "name": "Money",
+      "package": "dev.versatia.rpg.economy",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Economy",
+      "signature": "value class Money",
+      "summary": "An amount of money in a message, `{price}`: \"5 coins\" in the style `money`, the words from the messages of VersatiaRpg-Economy; `{price.amount}` is the number alone."
+    },
+    {
+      "name": "BalanceChangedEvent",
+      "package": "dev.versatia.rpg.economy.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Economy",
+      "signature": "class BalanceChangedEvent : Event()",
+      "summary": "After the money of `player` changed from `before` to `after`, through any call of `Economy` or `/economy`."
     },
     {
       "name": "ItemNameHook",

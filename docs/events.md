@@ -139,6 +139,7 @@ fire these, each explained in the section it links; the plugins are
 | `SkillGrantedEvent`                 | VersatiaRpg-Skills     | after a player learned a skill | [Events](/experimental/plugins/rpg/skills#events) |
 | `SkillRevokedEvent`                 | VersatiaRpg-Skills     | after a player forgot a skill | [Events](/experimental/plugins/rpg/skills#events) |
 | `SkillIconShowEvent`                | VersatiaRpg-Skills     | before a skill's icon shows on a player's bar | [Events](/experimental/plugins/rpg/skills#events) |
+| `BalanceChangedEvent`               | VersatiaRpg-Economy    | after the money of a player changed | [Events](/experimental/plugins/rpg/economy#events) |
 | `StealthStartEvent`                 | VersatiaRpg-Stealth    | before a player in the dark enters stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthStartedEvent`               | VersatiaRpg-Stealth    | after a player entered stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthHideEvent`                  | VersatiaRpg-Stealth    | before a player in stealth is hidden from one viewer | [Events](/experimental/plugins/rpg/stealth#events) |
