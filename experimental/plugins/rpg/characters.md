@@ -87,7 +87,7 @@ Each plugin keeps such data in its own database, so the rows are never deleted b
 
 ## Skins {/* #skins */}
 
-A player wears the skin the server's `skins.yml` gives the look of their character, named after its
+A player wears the skin the server's `skins` folder gives the look of their character, named after its
 class, or the look `none` while they play no character; their rank picks the look's skin. A plugin of
 yours may give players another look in `CharacterSkinChangeEvent`, and after something its choice
 depends on changed, it calls `characters.refreshSkin(player)` for each player concerned:
@@ -108,7 +108,7 @@ class WinterLooks(private val characters: Characters) : Listener {
 }
 ```
 
-The server then gives the looks `warrior-winter` and the others in its `skins.yml`; say on your
+The server then gives the looks `warrior-winter` and the others in its `skins` folder; say on your
 plugin's page which looks it names, since a look the file lacks leaves the player their own skin.
 
 ## Events {/* #events */}

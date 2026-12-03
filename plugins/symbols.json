@@ -7,6 +7,7 @@
     "VersatiaInteractions",
     "VersatiaTrade",
     "VersatiaRegions",
+    "VersatiaNpcs",
     "VersatiaRpg-Characters",
     "VersatiaRpg-Combat",
     "VersatiaRpg-Stats",
@@ -2995,6 +2996,37 @@
       "summary": "Items as each player sees them."
     },
     {
+      "name": "NpcsPlugin",
+      "package": "dev.versatia.npcs",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "class NpcsPlugin : VersatiaPlugin()"
+    },
+    {
+      "name": "NpcSkinSource",
+      "package": "dev.versatia.npcs.skin",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface NpcSkinSource",
+      "summary": "Where the skins of one `NpcSkins.register`ed name come from."
+    },
+    {
+      "name": "NpcSkins",
+      "package": "dev.versatia.npcs.skin",
+      "kind": "interface",
+      "artifact": "VersatiaNpcs",
+      "signature": "interface NpcSkins",
+      "summary": "The skins builders give NPCs with `/npcs skin`, from the sources plugins register, such as the looks of a plugin of characters."
+    },
+    {
+      "name": "SkinTexture",
+      "package": "dev.versatia.npcs.skin",
+      "kind": "class",
+      "artifact": "VersatiaNpcs",
+      "signature": "data class SkinTexture",
+      "summary": "A skin as mineskin.org gives it: the texture `value` and Mojang's `signature` of it, both Base64."
+    },
+    {
       "name": "Region",
       "package": "dev.versatia.regions",
       "kind": "interface",
@@ -3173,7 +3205,7 @@
       "kind": "class",
       "artifact": "VersatiaRpg-Characters",
       "signature": "class CharacterSkinChangeEvent : Event(), Cancellable",
-      "summary": "Before `player` takes the skin of `look`, a look of skins.yml: the class of `character`, or `none` while they play no character (null)."
+      "summary": "Before `player` takes the skin of `look`, a look of the skins folder: the class of `character`, or `none` while they play no character (null)."
     },
     {
       "name": "CharacterSlotShowEvent",
@@ -3198,6 +3230,14 @@
       "artifact": "VersatiaRpg-Characters",
       "signature": "class LobbyEnteredEvent : Event()",
       "summary": "After `player` came to play no character: they joined without one, their character was put away as they joined (`resume-last-character: false`) or deleted."
+    },
+    {
+      "name": "Skin",
+      "package": "dev.versatia.rpg.characters.skin",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "data class Skin",
+      "summary": "A skin as mineskin.org gives it: the texture `value` and Mojang's `signature` of it, both Base64."
     },
     {
       "name": "Combat",

@@ -447,6 +447,7 @@ export default function llms(context: LoadContext): Plugin {
       VersatiaInteractions: `Experimental. A plugin adding an action to its menu or listening to its events compiles against it with \`compileOnly\` ([VersatiaInteractions](${mdUrl(page('/experimental/plugins/interactions'))})).`,
       VersatiaTrade: `Experimental. A plugin listening to its events or giving its items an identity compiles against it with \`compileOnly\` ([VersatiaTrade](${mdUrl(page('/experimental/plugins/trade'))})).`,
       VersatiaRegions: `Experimental. A plugin reading regions or listening to its events compiles against it with \`compileOnly\` ([VersatiaRegions](${mdUrl(page('/experimental/plugins/regions'))})).`,
+      VersatiaNpcs: `Experimental. A plugin offering skins for NPCs compiles against it with \`compileOnly\` ([VersatiaNpcs](${mdUrl(page('/experimental/plugins/npcs'))})).`,
     };
     const lines = [
       '# Versatia symbol index',

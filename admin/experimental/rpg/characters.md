@@ -136,16 +136,18 @@ goes, facing where it looks, and run:
 
 The places go into `lobby.yml` under `mannequins`; without any, there is no selection screen and players
 choose with `/character`. The text above a mannequin is `selection.character` or `selection.free` of the
-[messages](#messages), and the grey skins are under `free-slots` in `skins.yml` ([Skins](#skins)).
+[messages](#messages), and the grey skins are under `free-slots` in the `skins` folder ([Skins](#skins)).
 
 ## Skins {/* #skins */}
 
 A character wears the look named after its class, and a player who plays no character the look `none`.
 A look has a skin per rank, and a skin is the texture value and signature that
 [mineskin.org](https://mineskin.org/) gives for a skin's PNG file: upload it, then copy its Texture
-Value and Texture Signature. A player whose look has no skin wears their own.
+Value and Texture Signature. A player whose look has no skin wears their own. The skins live in the
+`skins` folder: every `.yml` file in it is read, and their `ranks`, `looks` and `free-slots` add up, so
+you may spread them over several files; `skins/players.yml` comes with the plugin.
 
-```yaml title="plugins/VersatiaRpg-Characters/skins.yml"
+```yaml title="plugins/VersatiaRpg-Characters/skins/players.yml"
 ranks:
   noble: group.noble
   premium: group.premium
@@ -175,7 +177,12 @@ names the looks, which go under `looks` like a class's.
 The skin goes on when a player joins or changes character. After a player's rank changes,
 `/characters skin refresh <player>` puts it on at once, on their mannequins in the lobby too, and says
 which look and rank they wear;
-`/versatia reload characters` applies an edited `skins.yml` to everyone online.
+`/versatia reload characters` applies the edited files to everyone online.
+
+A rank, a look or a free slot given in two files fails the start, naming both files, and so does any
+other top-level key: the skins of NPCs belong in [VersatiaNpcs](../npcs.md#skins), which also lets NPCs
+wear the looks of this folder (`/npcs skin set characters warrior noble`). A `skins.yml` left in the
+plugin's folder from an older version fails the start too: move it to `skins/players.yml`.
 
 ## Messages {/* #messages */}
 
