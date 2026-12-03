@@ -28,6 +28,7 @@ are on the [VersatiaRpg-Skills](/admin/experimental/rpg/skills) page of the serv
 | a skill granted | it takes the first free place of the bar; an item in that slot goes into the inventory |
 | picking its slot | with its key or the mouse wheel: cancelled, so the hand keeps what it held, and the skill is used; a server may ask for Shift held out of combat mode |
 | a hit | the skill's damage is a hit of the player's: with VersatiaRpg-Combat it starts combat mode, and a skill that hurts nobody starts none |
+| a region | with VersatiaRegions, no skill is used where the innermost region setting `skills` sets it to `false`; a server's glue may lift that through `SkillUseEvent` |
 | cooldown | the icon takes the cooldown look, and its count is the seconds left |
 
 A place without a skill is an ordinary slot until a skill takes it, so the bar fills as players learn

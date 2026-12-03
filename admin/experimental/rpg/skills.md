@@ -20,6 +20,7 @@ Put `VersatiaRpg-Skills.jar` into `plugins/` and start the server:
 | VersatiaModule-Database | required | the skills players know, their places on the bar and their cooldowns, in a SQLite file in `plugins/VersatiaRpg-Skills/` unless its `database.yml` names another database |
 | VersatiaRpg-Combat | optional | a skill that hurts someone starts combat mode as any hit does; with `out-of-combat: sneak`, a skill needs Shift out of combat mode |
 | VersatiaRpg-Characters | optional | the skills belong to the character played; without it, to the player |
+| VersatiaRegions | optional | regions where no skill is used ([Where skills are forbidden](#regions)) |
 
 ## How players use it {/* #how-players-use-it */}
 
@@ -58,6 +59,26 @@ cooldown-icon:
   your resource pack, used for every skill whose plugin names no cooldown model of its own.
 
 `/versatia reload skills` applies a change at once.
+
+## Where skills are forbidden {/* #regions */}
+
+With [VersatiaRegions](../regions/index.md) on the server, a region forbids skills with `skills: false`,
+and a region inside it allows them again with `skills: true`. The innermost region that sets `skills`
+decides; a place where none does allows them:
+
+```yaml title="plugins/VersatiaRegions/regions.yml"
+worlds:
+  karhan:
+    lands:
+      vayron:
+        skills: false
+    places:
+      vayron-arena:
+        skills: true
+```
+
+Nobody uses a skill in Vayron but on its arena; a player trying reads the message `region`. Builders set
+the value in game with `/regions set vayron skills false` and remove it with `/regions unset vayron skills`.
 
 ## Icons of skills {/* #icons */}
 
@@ -103,6 +124,7 @@ define one, in `plugins/VersatiaCore/styles.yml`.
 cooling-down: "<negative>{skill} is not ready yet: {seconds} s left."
 use-denied: "<negative>You cannot use {skill} now."
 sneak-to-use: "<neutral>Hold Shift to use {skill} out of combat."
+region: "<negative>You cannot use {skill} here."
 ```
 
 `sneak-to-use` shows in the action bar. `use-denied` shows only when a plugin stops a skill without a

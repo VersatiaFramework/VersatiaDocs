@@ -69,6 +69,9 @@ outside every land nowhere special (`null`). The stack also tells each layer's r
   as a `String`, `Boolean`, `Long`, `Double` or anything YAML holds, a whole number also as a
   `Long` or a `Double`. A value of another type fails naming where it is written
   (`Value at "worlds.karhan.lands.vayron.respawn" is "5", which is no String`).
+- **A flag is a `Boolean` value.** `value<Boolean>("skills") != false` allows what no region forbids:
+  a region inside a forbidding one sets `true` to allow it again, the innermost one setting the key
+  deciding, as VersatiaRpg-Skills reads its `skills` key.
 - **A column, not a block.** Regions are 2D: a place's height does not matter.
 
 ## Events {/* #events */}
