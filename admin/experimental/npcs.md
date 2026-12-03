@@ -147,8 +147,9 @@ nodes:
   VersatiaRpg-Characters.
 
 VersatiaNpcs has these actions and conditions built in; other plugins add their own, such as
-`give` and `take` of [VersatiaRpg-Items](rpg/items.md#in-dialogues) and `give-money` of
-[VersatiaRpg-Economy](rpg/economy.md#in-dialogues), and an unknown name fails the
+`give` and `take` of [VersatiaRpg-Items](rpg/items.md#in-dialogues), `give-money` of
+[VersatiaRpg-Economy](rpg/economy.md#in-dialogues) and `quest` of
+[VersatiaRpg-Quests](rpg/quests.md#in-dialogues), and an unknown name fails the
 reading, listing every name there is.
 
 | Name | Kind | Value | Does |

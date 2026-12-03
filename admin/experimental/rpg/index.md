@@ -20,6 +20,7 @@ server's own plugin.
 | [VersatiaRpg-Items](items.md) | the server's own items, with the stats they give, the level, class or stats they ask for, and their lore | VersatiaCore |
 | [VersatiaRpg-Skills](skills.md) | a skill bar on hotbar slots 1 to 6 for the skills other plugins add, used with their keys | VersatiaCore, VersatiaModule-Database |
 | [VersatiaRpg-Economy](economy.md) | money in whole coins, a wallet for every character, or for every player without characters | VersatiaCore, VersatiaModule-Database |
+| [VersatiaRpg-Quests](quests.md) | quests whose objectives form a state machine, completed by kills, items, regions and NPCs, with a journal and markers above the NPCs to find | VersatiaCore, VersatiaModule-Database |
 | [VersatiaRpg-Stealth](stealth.md) | stealth: a player in the dark is hidden from everyone beyond the range of their locator bar dot, until they attack, shoot, are hit or stand up from sneaking | VersatiaCore |
 
 Each plugin is a JAR of its own, such as `VersatiaRpg-Characters.jar`, which goes

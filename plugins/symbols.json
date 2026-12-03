@@ -14,6 +14,7 @@
     "VersatiaRpg-Items",
     "VersatiaRpg-Skills",
     "VersatiaRpg-Economy",
+    "VersatiaRpg-Quests",
     "VersatiaRpg-Stealth"
   ],
   "symbols": [
@@ -3535,6 +3536,167 @@
       "artifact": "VersatiaRpg-Items",
       "signature": "class ItemStatsEvent : Event(!VersatiaEngine.isPrimaryThread())",
       "summary": "Whenever the stats of `item`, of `type`, are read, for what it gives and for its lore: `stats` starts as the type's, and a listener changes it from the item's data, such as a tier's multiplier or bonuses."
+    },
+    {
+      "name": "ConditionProgress",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "data class ConditionProgress",
+      "summary": "How much of a condition a player has, `have`, of what it asks, `need`."
+    },
+    {
+      "name": "ObjectiveCondition",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "interface",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "interface ObjectiveCondition<T : Any>",
+      "summary": "A kind of condition of objectives, written as an entry of an objective's `conditions` under its name (`- tokens: 3`), added with `Quests.addCondition`; `T` is what `read` makes of the entry."
+    },
+    {
+      "name": "QuestResult",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "enum class QuestResult",
+      "entries": [
+        {
+          "name": "DONE",
+          "summary": "The quest changed."
+        },
+        {
+          "name": "NO_OWNER",
+          "summary": "The player plays no character, so they have no quests now."
+        },
+        {
+          "name": "UNKNOWN_QUEST",
+          "summary": "No file of quests/ holds the quest."
+        },
+        {
+          "name": "UNKNOWN_OBJECTIVE",
+          "summary": "The quest has no such objective, or no such start for an entry."
+        },
+        {
+          "name": "ALREADY_STARTED",
+          "summary": "The player has started the quest before; start it anew."
+        },
+        {
+          "name": "NOT_STARTED",
+          "summary": "The player has not started the quest."
+        },
+        {
+          "name": "NOT_ACTIVE",
+          "summary": "The quest is not active: not started, or ended."
+        },
+        {
+          "name": "NOT_ALLOWED",
+          "summary": "The quest does not lead from the objective it is at to the one asked for."
+        },
+        {
+          "name": "CONDITIONS_UNMET",
+          "summary": "A condition of the objective is not met."
+        },
+        {
+          "name": "DENIED",
+          "summary": "A plugin denied the start; the player read why."
+        }
+      ],
+      "summary": "What became of a change of `Quests`."
+    },
+    {
+      "name": "QuestStatus",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "enum class QuestStatus",
+      "entries": [
+        {
+          "name": "NOT_STARTED"
+        },
+        {
+          "name": "ACTIVE"
+        },
+        {
+          "name": "COMPLETED",
+          "summary": "It reached a finish."
+        },
+        {
+          "name": "FAILED",
+          "summary": "It reached a fail."
+        }
+      ],
+      "summary": "Where a player is with a quest."
+    },
+    {
+      "name": "QuestValue",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestValue",
+      "summary": "A value of a quest file, at `place`, its path in the file (`objectives.start.conditions`1`.item`)."
+    },
+    {
+      "name": "Quests",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "interface",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "interface Quests",
+      "summary": "The quests of the players online: those of the character each plays with VersatiaRpg-Characters, every character running quests of its own, else the player's own."
+    },
+    {
+      "name": "QuestsPlugin",
+      "package": "dev.versatia.rpg.quests",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestsPlugin : VersatiaPlugin()"
+    },
+    {
+      "name": "QuestCompletedEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestCompletedEvent : Event()",
+      "summary": "After `quest` of `player` went from the objective `from` to `ending`, a finish: the quest is completed, the time for a reward."
+    },
+    {
+      "name": "QuestFailedEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestFailedEvent : Event()",
+      "summary": "After `quest` of `player` went from the objective `from` to `ending`, a fail: the quest failed."
+    },
+    {
+      "name": "QuestObjectiveChangedEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestObjectiveChangedEvent : Event()",
+      "summary": "After the active `quest` of `player` went from the objective `from` to `to`, a stage, for `cause`."
+    },
+    {
+      "name": "QuestRemovedEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestRemovedEvent : Event()",
+      "summary": "After `quest` of `player` was forgotten, by `/quests remove` or a plugin, when it was `status`; they may start it again."
+    },
+    {
+      "name": "QuestStartEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestStartEvent : Event(), Cancellable",
+      "summary": "Before `player` starts `quest`, the id of its file, at `objective`, its start; `anew` when they ran it before and that run is forgotten."
+    },
+    {
+      "name": "QuestStartedEvent",
+      "package": "dev.versatia.rpg.quests.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Quests",
+      "signature": "class QuestStartedEvent : Event()",
+      "summary": "After `player` started `quest` at `objective`, its start."
     },
     {
       "name": "Skill",

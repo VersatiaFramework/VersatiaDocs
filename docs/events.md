@@ -144,6 +144,12 @@ fire these, each explained in the section it links; the plugins are
 | `SkillRevokedEvent`                 | VersatiaRpg-Skills     | after a player forgot a skill | [Events](/experimental/plugins/rpg/skills#events) |
 | `SkillIconShowEvent`                | VersatiaRpg-Skills     | before a skill's icon shows on a player's bar | [Events](/experimental/plugins/rpg/skills#events) |
 | `BalanceChangedEvent`               | VersatiaRpg-Economy    | after the money of a player changed | [Events](/experimental/plugins/rpg/economy#events) |
+| `QuestStartEvent`                   | VersatiaRpg-Quests     | before a player starts a quest | [Events](/experimental/plugins/rpg/quests#events) |
+| `QuestStartedEvent`                 | VersatiaRpg-Quests     | after a player started a quest | [Events](/experimental/plugins/rpg/quests#events) |
+| `QuestObjectiveChangedEvent`        | VersatiaRpg-Quests     | after an active quest went to another stage | [Events](/experimental/plugins/rpg/quests#events) |
+| `QuestCompletedEvent`               | VersatiaRpg-Quests     | after a quest reached a finish | [Events](/experimental/plugins/rpg/quests#events) |
+| `QuestFailedEvent`                  | VersatiaRpg-Quests     | after a quest reached a fail | [Events](/experimental/plugins/rpg/quests#events) |
+| `QuestRemovedEvent`                 | VersatiaRpg-Quests     | after a quest was forgotten for a player | [Events](/experimental/plugins/rpg/quests#events) |
 | `StealthStartEvent`                 | VersatiaRpg-Stealth    | before a player in the dark enters stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthStartedEvent`               | VersatiaRpg-Stealth    | after a player entered stealth | [Events](/experimental/plugins/rpg/stealth#events) |
 | `StealthHideEvent`                  | VersatiaRpg-Stealth    | before a player in stealth is hidden from one viewer | [Events](/experimental/plugins/rpg/stealth#events) |
