@@ -62,6 +62,8 @@ A player in the cemetery respawns at its gate, one anywhere else in Vayron on th
 outside every land nowhere special (`null`). The stack also tells each layer's region,
 `inLayer("lands")`, and lists them all, outermost first, in `regions`; a `Region` has its `id`, its
 `layer` and the `name` players read, from the server's messages, its id where they give none.
+`regionOrNull(id)` finds a region by its id, which is unique on the server, such as a region a quest
+file names.
 
 - **Any thread.** `at` reads a snapshot of the shapes, so it is cheap and safe off the server
   thread too; it never loads a chunk.
