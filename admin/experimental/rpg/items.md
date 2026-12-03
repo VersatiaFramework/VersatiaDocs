@@ -184,8 +184,9 @@ A choice whose `give` or `take` refuses shows with the reason under it, `dialogu
   can still be put into a chest another player opens. Both are read from the type, so a change
   applies to the items players already hold; `locked.drop` and `locked.trade` of the messages tell
   a player why.
-- **Each action of a choice is checked on its own**, against the inventory before the choice: a
-  choice taking one item and giving another needs room for both.
+- **The actions of a choice are checked together**, in the order written: a `take` makes room for
+  a `give` after it, two `give` need room together, and a `take` after a `give` may take what it
+  gave.
 
 - **An item whose type `items.yml` no longer has** keeps its look and gives nothing.
 - **Installing or removing the ItemViews module** needs nothing more: an item takes the lore of the

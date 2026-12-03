@@ -61,7 +61,7 @@ Citizens, which `/npc list` shows.
 | `/npcs skin clear` | takes that skin off |
 | `/npcs dialogue set <id>` | makes the selected NPC speak a dialogue ([Dialogues](#dialogues)) |
 | `/npcs dialogue clear` | makes it speak none |
-| `/npcs dialogue reset <player> <id>` | an online player starts that dialogue anew, with every character of theirs |
+| `/npcs dialogue reset <player> <id>` | an online player starts that dialogue anew, with every character of theirs and every NPC |
 | `/npcs place` | right clicks with the tool move the selected NPC |
 | `/npcs route edit` | right clicks with the tool edit the selected NPC's route |
 | `/npcs route add [here] [position]` | adds a point at the block you look at, or where you stand with `here`, last or at a position |
@@ -93,12 +93,13 @@ reload, naming its place.
 ## Dialogues {/* #dialogues */}
 
 A dialogue is a file of `plugins/VersatiaNpcs/dialogues/`, in folders as you like; its id is its
-path without `.yml` (`town/ferryman`). `/npcs dialogue set town/ferryman` makes the selected NPC
-speak it (the Dialogue line of its menu too), and several NPCs may speak one. A right click on the
-NPC opens a window: the NPC's name, the text of a node and its choices, which the player clicks,
-and a Goodbye button.
+path without `.yml` (`town/ferryman`). The file names the NPCs that speak it in `npcs`, or
+`/npcs dialogue set town/ferryman` makes the selected NPC speak it (the Dialogue line of its menu
+too); several NPCs may speak one. A right click on the NPC opens a window: the NPC's name, the text
+of a node and its choices, which the player clicks, and a Goodbye button.
 
 ```yaml title="plugins/VersatiaNpcs/dialogues/town/ferryman.yml"
+npcs: [12, Ferryman]
 start:
   - if: {flag: refused}
     then: grumpy
@@ -127,6 +128,11 @@ nodes:
     text: "{npc} looks the other way."
 ```
 
+- `npcs` names the NPCs that speak the file: a number, a name, or a list of both. A name gives the
+  dialogue to every NPC so called, NPCs placed later included. An NPC is in the `npcs` of one file
+  at most, and the dialogue `/npcs dialogue set` chose wins over it.
+- `on-open` holds actions run at every opening, before those of the node, also when the
+  conversation goes on at a checkpoint; a `checkpoint` without a value there names the node opened.
 - `start` names the node a conversation opens at, and `next` the node a choice leads to: a node's
   name, or a list of branches, each `if`/`unless` conditions with `then` and a node, the last one a
   node alone, taken when no other is. A choice without `next` ends the conversation.
@@ -147,20 +153,26 @@ reading, listing every name there is.
 
 | Name | Kind | Value | Does |
 |---|---|---|---|
-| `checkpoint` | action | none, or a node | the next conversation with this dialogue opens at that node; in a choice, without a value, at the node the choice leads to |
-| `flag` | action | a name | remembers the flag for the player in this dialogue |
-| `flag` | condition | a name, or a list | holds when the player has every flag named |
+| `checkpoint` | action | none, or a node | the next conversation with this NPC in this dialogue opens at that node; in a choice, without a value, at the node the choice leads to |
+| `flag` | action | a name | remembers the flag for the player in this dialogue with this NPC |
+| `flag` | condition | a name, or a list | holds when the player has every flag named, in this dialogue with this NPC |
 | `npc` | condition | an NPC's number, or a list | holds when the player talks to that NPC, for a dialogue several NPCs speak |
 
 A choice whose action cannot run now (an item the player lacks, for an action of another plugin)
-shows in the `negative` tone with the reason under it, and a click on it does nothing.
+shows in the `negative` tone with the reason under it, and a click on it does nothing. The actions
+of one list are checked in the order written, each against what the ones before it will leave: a
+`take` makes room for a `give` after it, and two `give` need room together.
 
-Dialogues are read once the server has started and at every `/versatia reload npcs`, all files or
-none: a mistake fails the reading, naming the file and the place in it, and the dialogues read
-before stay. A node nothing leads to and an NPC speaking a dialogue that no file holds are named in
-the log. Where each player's dialogues go on and their flags are kept in the database, per player,
-or per character with [VersatiaRpg-Characters](rpg/characters.md), where a player in the lobby talks
-to no NPC; `/npcs dialogue reset` forgets them for one dialogue.
+Dialogues are read once the server has started, at every `/versatia reload npcs`, and when a file of
+the folder changed, at the next conversation, so a file you upload speaks at once. All files are
+read or none: a mistake fails the reading, naming the file and the place in it, and the dialogues
+read before stay; while a changed file fails, a player with the permission reads why at every
+conversation. A node nothing leads to, an NPC speaking a dialogue that no file holds and an NPC two
+ways give a dialogue are named in the log. Where each player's dialogues go on and their flags are
+kept in the database, per player and NPC, or per character and NPC with
+[VersatiaRpg-Characters](rpg/characters.md), where a player in the lobby talks to no NPC: two NPCs
+speaking one file each remember their own. `/npcs dialogue reset` forgets one dialogue with every
+NPC.
 
 ## Files {/* #files */}
 
@@ -196,7 +208,14 @@ yours to word and translate ([Editing messages](../messages.md)).
   with `/npcs delete`, which removes both.
 - **A window closed with Escape** tells the server nothing: the conversation ends when the player
   next talks to an NPC. Only the last window shown answers a click.
-- **A reload closes every open conversation**, so no click reaches a dialogue read before.
+- **A reload closes every open conversation**, so no click reaches a dialogue read before. A file
+  read again because it changed leaves open windows as they are: the next conversation uses it.
+- **Which dialogue an NPC speaks:** the one `/npcs dialogue set` chose, then a file whose `npcs`
+  names its number, then one naming its name, as Citizens shows it. A number or a name in the
+  `npcs` of two files fails the reading, naming both.
+- **Progress follows the NPC and the file**: an NPC given another dialogue starts it anew, and goes
+  on where it was when given the first one back; a checkpoint naming a node the file no longer has
+  opens at `start`.
 - **A dialogue that fails while a player talks**, through an action or a condition of a plugin that
   stopped or failed, ends the conversation: the player reads that the NPC cannot talk now, the log
   says why.

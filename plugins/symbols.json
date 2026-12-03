@@ -3088,7 +3088,7 @@
       "kind": "class",
       "artifact": "VersatiaNpcs",
       "signature": "class DialogueStartEvent : DeniableDialogueEvent()",
-      "summary": "Before `player` starts talking to `npc` in `dialogue`, the id of its file, at `node`, where their last checkpoint or the dialogue's `start` leads."
+      "summary": "Before `player` starts talking to `npc` in `dialogue`, the id of its file, at `node`, where their last checkpoint with `npc` or the dialogue's `start` leads."
     },
     {
       "name": "NpcSkinSource",

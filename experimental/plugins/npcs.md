@@ -138,7 +138,25 @@ at which node and choice.
 Before a choice runs, VersatiaNpcs asks every action of it for `check`: a reason from any of them
 blocks the choice, which the player sees in the `negative` tone with the reason under it, and a
 click on it does nothing. Then the actions run, in their order. A condition decides whether a
-choice shows at all, or which branch of `start` or `next` leads on.
+choice shows at all, or which branch of `start` or `next` leads on. The actions of a node and of
+the file's `on-open` are checked the same way when it opens, and run only when none refuses.
+
+`check` sees the player before any action of the list runs. An action whose change another of the
+same list must see (two `pay-tokens` in one choice, a `take` making room for a `give`) records it in
+`talk.plan(key) { start }`: one object per list of actions, made by the first check asking for
+`key`, a key of your plugin's own such as the class of what it holds, and passed on to every later
+check of the list:
+
+```kotlin title="PayTokensAction.kt"
+class PlannedTokens(var left: Int)
+
+override fun check(talk: Talk, value: Int): Component? {
+    val planned = talk.plan(PlannedTokens::class) { PlannedTokens(tokens.of(talk.player)) }
+    if (planned.left < value) return messages["tokens.too-few"].get(arg("tokens", value))
+    planned.left -= value
+    return null
+}
+```
 
 Name a class adding an action after what it does, ending in `Action` (`PayTokensAction`), one
 adding a condition after what it asks, ending in `Condition` (`HasTokensCondition`), each in the
@@ -152,8 +170,9 @@ of the NPC numbered 4.
 
 ## Whose progress {/* #whose-progress */}
 
-Where a dialogue goes on and the flags it set are kept per player, in the database. A plugin of
-characters makes them per character, as VersatiaRpg-Characters does:
+Where a dialogue goes on and the flags it set are kept per player and NPC, in the database, so two
+NPCs speaking one file each remember their own. A plugin of characters makes them per character,
+as VersatiaRpg-Characters does:
 `dialogues.owner { characters.playedBy(it)?.id }` names the UUID whose progress a player's
 conversations use, null while they play none, which keeps them from talking to NPCs. One plugin of
 the server decides; a click in a window opened for another character ends the conversation. When a character is deleted,
