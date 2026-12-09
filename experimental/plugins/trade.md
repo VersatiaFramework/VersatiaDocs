@@ -32,6 +32,7 @@ also runs without VersatiaTrade carries `@ConditionalOnPlugin("VersatiaTrade")`
 |---|---|---|
 | `TradeStartEvent` | before a trade opens | [deny it](#stopping-a-trade), with a reason both players read |
 | `TradeItemOfferEvent` | a player clicks an item to offer it | [deny it](#keeping-items-out-of-trades), with a reason the player reads |
+| `TradeExchangeEvent` | the countdown ran out and the exchange is planned, before anything moves | [deny it](#stopping-an-exchange), with a reason both players read |
 | `TradeItemRenderEvent` | a window shows an item the partner offers | [change the copy the viewer sees](#showing-offered-items) |
 | `TradeCompletedEvent` | after an exchange | [read what changed hands](#after-a-trade) |
 | `TradeCancelledEvent` | after a trade ended without an exchange | [read why](#after-a-trade) (`cause`) |
@@ -88,6 +89,28 @@ class BoundItems(private val bindings: Bindings, private val messages: Messages)
 
 The event is asked when an item joins an offer, not at the exchange, so an item that becomes
 untradeable while offered stays offered.
+
+## Stopping an exchange {/* #stopping-an-exchange */}
+
+`TradeExchangeEvent` fires when the countdown ended, everything was checked again and the exchange is planned, before money or
+items move. `firstStorage` and `secondStorage` are copies of the 36 slots of each player's storage as the exchange would leave
+it, the hotbar first, empty slots null: a plugin that keeps slots free of items checks there whether what lands on them fits
+elsewhere. Denied, nothing moves, the acceptances go, both players read the reason and the trade goes on; cancelled without
+one, VersatiaTrade's `trade.exchange-denied` sentence is shown:
+
+```kotlin
+@ConditionalOnPlugin("VersatiaTrade")
+class ReservedSlots(private val slots: Slots, private val messages: Messages) : Listener {
+    @EventHandler
+    fun onExchange(event: TradeExchangeEvent) {
+        val crowded = listOf(event.first to event.firstStorage, event.second to event.secondStorage)
+            .firstOrNull { (player, after) -> !slots.fitOutside(player, after) } ?: return
+        event.deny(messages["trade.no-room"].get(arg("player", crowded.first)))
+    }
+}
+```
+
+Both players read the same reason, so it names whom it concerns.
 
 ## Showing offered items {/* #showing-offered-items */}
 

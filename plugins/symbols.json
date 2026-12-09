@@ -3124,6 +3124,22 @@
       "summary": "A region of regions.yml."
     },
     {
+      "name": "RegionArea",
+      "package": "dev.versatia.regions",
+      "kind": "interface",
+      "artifact": "VersatiaRegions",
+      "signature": "interface RegionArea",
+      "summary": "The columns one region covers, as they were when it was asked for: later changes of the shape do not reach it."
+    },
+    {
+      "name": "RegionColumn",
+      "package": "dev.versatia.regions",
+      "kind": "class",
+      "artifact": "VersatiaRegions",
+      "signature": "data class RegionColumn",
+      "summary": "The column (`x`, `z`) of `world`."
+    },
+    {
       "name": "RegionStack",
       "package": "dev.versatia.regions",
       "kind": "interface",
@@ -3145,6 +3161,15 @@
       "kind": "class",
       "artifact": "VersatiaRegions",
       "signature": "class RegionsPlugin : VersatiaPlugin()"
+    },
+    {
+      "name": "value",
+      "package": "dev.versatia.regions",
+      "kind": "function",
+      "artifact": "VersatiaRegions",
+      "receiver": "Region",
+      "signature": "inline fun <reified T : Any> Region.value(key: String)",
+      "summary": "The region's own value `key`: `region.value<Long>(\"monster-packs\")`."
     },
     {
       "name": "value",
@@ -3535,7 +3560,7 @@
       "kind": "class",
       "artifact": "VersatiaRpg-Items",
       "signature": "class ItemStatsEvent : Event(!VersatiaEngine.isPrimaryThread())",
-      "summary": "Whenever the stats of `item`, of `type`, are read, for what it gives and for its lore: `stats` starts as the type's, and a listener changes it from the item's data, such as a tier's multiplier or bonuses."
+      "summary": "Whenever the stats of `item`, of `type`, are read, for what it gives and for its lore: `stats` starts as the type's, and a listener changes it from the item's data, such as a tier's multiplier or bonuses; `multipliers` starts as the type's and holds what the item multiplies stats by, as fractions (-0.2 is -20%)."
     },
     {
       "name": "ConditionProgress",
@@ -4023,6 +4048,14 @@
       "artifact": "VersatiaTrade",
       "signature": "class TradeCompletedEvent : Event()",
       "summary": "After the exchange of a trade between `first`, who asked, and `second`, once both players' data are saved: `firstGave` and `secondGave` are copies of the stacks that changed hands, `firstMoney` and `secondMoney` the money, zero when none."
+    },
+    {
+      "name": "TradeExchangeEvent",
+      "package": "dev.versatia.trade.event",
+      "kind": "class",
+      "artifact": "VersatiaTrade",
+      "signature": "class TradeExchangeEvent : DeniableTradeEvent()",
+      "summary": "When the countdown of a trade between `first`, who asked, and `second` ran out and the exchange is planned, before anything moves: `firstStorage` and `secondStorage` are copies of the 36 slots of each player's storage as the exchange would leave it (the hotbar first, empty slots null), so that a plugin reserving slots can see whether the items fit elsewhere."
     },
     {
       "name": "TradeItemOfferEvent",

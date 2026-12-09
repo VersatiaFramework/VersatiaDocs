@@ -112,6 +112,7 @@ fire these, each explained in the section it links; the plugins are
 | `InteractionRequestCancelledEvent` | VersatiaInteractions | after a request ended otherwise                | [How a request ends](/experimental/plugins/interactions#how-a-request-ends) |
 | `TradeStartEvent`                  | VersatiaTrade        | before a trade opens                           | [Stopping a trade](/experimental/plugins/trade#stopping-a-trade) |
 | `TradeItemOfferEvent`              | VersatiaTrade        | a player clicks an item to offer it            | [Keeping items out of trades](/experimental/plugins/trade#keeping-items-out-of-trades) |
+| `TradeExchangeEvent`               | VersatiaTrade        | before an exchange moves anything              | [Stopping an exchange](/experimental/plugins/trade#stopping-an-exchange) |
 | `TradeItemRenderEvent`             | VersatiaTrade        | a window shows an item the partner offers      | [Showing offered items](/experimental/plugins/trade#showing-offered-items) |
 | `TradeCompletedEvent`              | VersatiaTrade        | after an exchange                              | [After a trade](/experimental/plugins/trade#after-a-trade) |
 | `TradeCancelledEvent`              | VersatiaTrade        | after a trade ended without an exchange        | [After a trade](/experimental/plugins/trade#after-a-trade) |
