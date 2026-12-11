@@ -27,8 +27,8 @@ triggers:
   player-hits-creature: true
   creature-hits-player: true
 regeneration:
-  health: 1.0
-  food: 1.0
+  health: 0.3
+  food: 0.3
 notify: true
 ```
 
@@ -38,7 +38,7 @@ notify: true
   a player hitting another creature, a creature hitting a player. An arrow, another projectile or a primed TNT
   counts as its source's hit.
 - `regeneration` is the pace at which health and food come back in combat mode, as a multiple of
-  vanilla's: `1.0`, the default, is vanilla's own pace and changes nothing, `0.5` half of it, `0` none.
+  vanilla's: `0.3`, the default, is under a third of it, `1.0` vanilla's own pace, `0` none.
   Health is the natural regeneration from a full food bar, food what eating gives.
 - `notify` sends players a line when they enter and leave combat mode.
 
