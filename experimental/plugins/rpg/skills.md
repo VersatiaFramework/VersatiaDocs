@@ -102,8 +102,9 @@ skills:
 
 The id, `whirlwind`, names the skill on the server: lower-case letters, digits, `_` and `-`, and one
 plugin owns it. `skill.<id>.name` is required, `skill.<id>.lore` optional; in the icon, `material` is
-required, and `model` and `cooldown-model`, models of the server's resource pack, are optional. Without
-a `cooldown-model`, the skill cools down under the server's common cooldown icon. A reload of your
+required, and `model`, `cooldown-model` and `unusable-model`, models of the server's resource pack, are
+optional. Without a `cooldown-model`, the skill cools down under the server's common cooldown icon; the
+`unusable-model` shows on a ready skill while [`equipped`](#what-a-skill-answers) answers `false`. A reload of your
 plugin reads all of them again, and a mistake in them fails its start or its reload. The API is in the
 package `dev.versatia.rpg.skills`.
 
@@ -126,6 +127,7 @@ use-in-air: true
 |---|---|
 | `cooldown` | how long the skill cools down after each use; a listener of `SkillUseEvent` may change it for one use |
 | `use(use)` | the skill itself, called on the server thread once it is ready and no listener denied it |
+| `equipped(player)` | whether the player holds what the skill needs, `true` unless the skill says otherwise; while `false`, the icon of the ready skill shows `unusable-model`. It changes the look only: a listener of `SkillUseEvent` keeps the skill from being used. Asked several times a second, so it only reads |
 
 What `use` holds:
 

@@ -67,6 +67,12 @@ class Tiers(plugin: Plugin) : Listener {
 }
 ```
 
+`event.stats` is what the item adds; `event.multipliers` is what it multiplies a stat by, a fraction (`-0.2` is
+-20%), as the type's `multipliers` in `items.yml` start it. The multipliers of one stat from all the items a
+player wears and holds multiply together (-20% and -15% make 0.8 × 0.85) and the product multiplies the stat after
+everything is added, so speed that items take away or give belongs there, not in `stats`.
+`items.multipliersOf(item)` reads them.
+
 A value changed later, by your plugin's own action, needs nothing more: the item takes its new look the
 next time it is touched. An item can have a description of its own too, shown below its type's, such
 as the story of a unique sword; it stays in the item's data:

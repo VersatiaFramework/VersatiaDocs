@@ -90,6 +90,25 @@ items:
 is lower-case letters, digits, `_`, `-` or `.`. A model or equipment naming an optional parameter an item
 was made without is left out, and the item shows its material's own.
 
+## Sets of items {/* #sets-of-items */}
+
+A set is several types given together by one command, such as the four parts of an armor. Under `sets` in
+`items.yml` it has an id, written like a type's and different from every type's, and the ids of its types:
+
+```yaml title="plugins/VersatiaRpg-Items/items.yml"
+sets:
+  set_mage: [mage_helmet_1, mage_chestplate_1, mage_leggings_1, mage_boots_1]
+```
+
+`/items give Steve set_mage upgradeLevel:6` gives one of each, every part made with `upgradeLevel` 6; with an
+amount, `/items give Steve set_mage 2 upgradeLevel:6`, two of each. A set takes the parameters of its types:
+
+- **A parameter any type of the set requires is required of the set**, and the command refuses without it.
+- **A name several types share is one parameter**: the value goes to every type that has a parameter of that name.
+- **A name no type of the set has** is refused, the parameters of the set named in the reply.
+
+`/items list` shows the sets under the types, each with the ids of its types.
+
 ## Requirements {/* #requirements */}
 
 In survival and adventure a player who misses a requirement cannot put the item on, the hotbar passes
@@ -174,12 +193,13 @@ A choice whose `give` or `take` refuses shows with the reason under it, `dialogu
 
 | Command | Permission | Default | Does |
 |---|---|---|---|
-| `/items list` | `versatia.items.command.items` | operators | lists the types of `items.yml` |
-| `/items give <player> <type> [amount] [name:value...]` | the same | operators | gives items of a type; what the inventory cannot hold drops at the player's feet |
+| `/items list` | `versatia.items.command.items` | operators | lists the types and the sets of `items.yml` |
+| `/items give <player> <type or set> [amount] [name:value...]` | the same | operators | gives items of a type, or of every type of a set; what the inventory cannot hold drops at the player's feet |
 
 ## Corner cases {/* #corner-cases */}
 
-- **A dialogue cannot give a type whose items need parameters**: reading it fails, naming the type.
+- **A dialogue cannot give a type whose items need parameters**: reading it fails, naming the type. It cannot give a set at all.
+- **A set that names a type `items.yml` lacks, lists no type, or has an id that is also a type's** fails the start or the reload, naming it.
 - **`droppable` and `tradeable` restrict no container**: an item that may not be dropped or traded
   can still be put into a chest another player opens. Both are read from the type, so a change
   applies to the items players already hold; `locked.drop` and `locked.trade` of the messages tell
