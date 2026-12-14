@@ -3419,6 +3419,22 @@
       "summary": "After `player` entered combat mode, by a hit with `opponent`, or from code when `opponent` is null."
     },
     {
+      "name": "DodgeEvent",
+      "package": "dev.versatia.rpg.combat.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Combat",
+      "signature": "class DodgeEvent : Event(), Cancellable",
+      "summary": "Before `player` dodges: they pressed sneak while holding a movement key, and leap along `direction` (flat, length 1, where the keys point) at `strength` blocks per tick, lifted by `lift`."
+    },
+    {
+      "name": "DodgedEvent",
+      "package": "dev.versatia.rpg.combat.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Combat",
+      "signature": "class DodgedEvent : Event()",
+      "summary": "After `player` dodged, given `velocity` (a copy)."
+    },
+    {
       "name": "Economy",
       "package": "dev.versatia.rpg.economy",
       "kind": "interface",

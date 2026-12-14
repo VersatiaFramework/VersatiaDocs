@@ -1,14 +1,14 @@
 ---
 title: VersatiaRpg-Combat
 counterpart: /experimental/plugins/rpg/combat
-description: Installing VersatiaRpg-Combat, how long combat mode lasts, which hits start it, the pace of health and food regeneration in it, and its messages.
+description: Installing VersatiaRpg-Combat, how long combat mode lasts, which hits start it, the pace of health and food regeneration in it, the dodge, and its messages.
 ---
 
 # VersatiaRpg-Combat
 
 VersatiaRpg-Combat brings combat mode: a player enters it with a hit, dealt or taken, and stays in it
 until its timer runs out, every further hit resetting the timer; in it, the player heals and eats at a
-pace you choose. It changes no damage.
+pace you choose, and dodges by pressing sneak while holding a movement key. It changes no damage.
 
 ## Installing {/* #installing */}
 
@@ -44,16 +44,44 @@ notify: true
 
 `/versatia reload combat` applies a change; a player already in combat mode keeps the time they have.
 
+## Dodge {/* #dodge */}
+
+A player who presses sneak while holding a movement key leaps where the keys point: D and sneak, to the
+right, S and sneak, back. Sneak without a movement key stays plain sneaking.
+
+```yaml title="plugins/VersatiaRpg-Combat/config.yml"
+dodge:
+  enabled: true
+  only-in-combat: true
+  in-air: false
+  strength: 0.9
+  lift: 0.25
+  cooldown: 1s
+```
+
+- `enabled: false` switches the dodge off.
+- `only-in-combat` lets only players in combat mode dodge; out of it, sneak behaves as in vanilla, so
+  players can still start sneaking while they walk.
+- `in-air` lets a player dodge off the ground too.
+- `strength` is the speed of the leap and `lift` how high it carries, both in blocks per tick.
+- `cooldown` is the time before the same player dodges again; `0s` for none.
+
+A dodge costs nothing by itself; a plugin of yours may give it a cost.
+
 ## Messages {/* #messages */}
 
-`plugins/VersatiaRpg-Combat/messages/combat.yml` holds the two lines players read;
+`plugins/VersatiaRpg-Combat/messages/combat.yml` holds the lines players read;
 [Editing messages](../../messages.md) explains the format:
 
 ```yaml title="plugins/VersatiaRpg-Combat/messages/combat.yml"
 started: "<neutral>You are in combat."
 ended: "<neutral>You are out of combat."
+dodge-denied: "<warning>You cannot dodge now."
 ```
+
+`dodge-denied` is what a player reads when a plugin stops a dodge without a sentence of its own.
 
 ## Corner cases {/* #corner-cases */}
 
 - **A hit another plugin cancels** (a protected region, say) starts nothing.
+- **No dodge** while a player flies, glides, swims, rides, is in a riptide or in spectator mode.

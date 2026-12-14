@@ -1,14 +1,14 @@
 ---
 title: VersatiaRpg-Combat
 counterpart: /admin/experimental/rpg/combat
-description: How your plugin reads, starts and ends combat mode with VersatiaRpg-Combat, stops it from starting, follows it through its events, and gives its own regeneration the pace of combat mode.
+description: How your plugin reads, starts and ends combat mode with VersatiaRpg-Combat, stops it from starting, follows it through its events, gives its own regeneration the pace of combat mode, and puts a cost or a rule on the dodge.
 ---
 
 # VersatiaRpg-Combat
 
 VersatiaRpg-Combat brings combat mode: a player enters it with a hit, dealt or taken, and stays in it
 until its timer runs out, every further hit resetting the timer; in it, the player heals and eats at a
-pace of its own. It computes no damage: how hard a hit lands stays vanilla's, or your plugin's.
+pace of its own, and dodges by pressing sneak while holding a movement key. It computes no damage: how hard a hit lands stays vanilla's, or your plugin's.
 
 :::admin
 
@@ -63,6 +63,30 @@ player.heal(0.5)
 player.heal(0.5 * combat.healthRegeneration(player))
 ```
 
+## Dodge {/* #dodge */}
+
+A player who presses sneak while holding a movement key leaps where the keys point: D and sneak, to the
+right. By default only a player in combat mode dodges, once a second, from the ground; sneak without a
+movement key stays plain sneaking. VersatiaRpg-Combat puts no cost on a dodge: a plugin adds one, or a rule,
+through `DodgeEvent`, and takes what the dodge costs in `DodgedEvent`, once it happened:
+
+```kotlin
+class DodgeCost(private val messages: Messages) : Listener {
+    @EventHandler(ignoreCancelled = true)
+    fun onDodge(event: DodgeEvent) {
+        if (event.player.foodLevel < 2) event.deny(messages["dodge.too-hungry"].get())
+    }
+
+    @EventHandler
+    fun onDodged(event: DodgedEvent) {
+        event.player.foodLevel -= 2
+    }
+}
+```
+
+`DodgeEvent` also changes the leap: `direction` (flat, of length 1), `strength` and `lift`, in blocks per
+tick, the server's settings at first.
+
 ## Events {/* #events */}
 
 | Event | When | A listener can |
@@ -70,6 +94,8 @@ player.heal(0.5 * combat.healthRegeneration(player))
 | `CombatStartEvent` | before a player enters combat mode (not when a hit only resets the timer) | cancel it: the player stays out of combat mode, the hit itself is not affected |
 | `CombatStartedEvent` | after a player entered combat mode | show a bar, lock a menu |
 | `CombatEndedEvent` | after a player left combat mode, with its `cause` | undo what it started |
+| `DodgeEvent` | before a player dodges | change its `direction`, `strength` or `lift`, or `deny(reason)` it with a sentence the player reads |
+| `DodgedEvent` | after a player dodged, with the `velocity` given | take a cost, play an effect |
 
 `opponent` names the other side of the hit that started combat mode, null when a plugin started it;
 `cause` is `EXPIRED`, `DEATH`, `QUIT` or `ENDED` (a plugin, or VersatiaRpg-Combat stopping). Their
@@ -80,3 +106,6 @@ properties are in the repository's
 
 - **A hit resets the timer**, but never shortens a longer time a plugin gave with `enter`.
 - **A cancelled hit** starts nothing.
+- **A dodge denied** without a reason shows VersatiaRpg-Combat's own `dodge-denied`, and starts no cooldown.
+- **No dodge**, and no `DodgeEvent`, while a player flies, glides, swims, rides, is in a riptide, is in spectator
+  mode or waits out the cooldown.

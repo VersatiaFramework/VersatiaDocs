@@ -139,6 +139,8 @@ fire these, each explained in the section it links; the plugins are
 | `CombatStartEvent`                  | VersatiaRpg-Combat   | before a player enters combat mode             | [Events](/experimental/plugins/rpg/combat#events) |
 | `CombatStartedEvent`                | VersatiaRpg-Combat   | after a player entered combat mode             | [Events](/experimental/plugins/rpg/combat#events) |
 | `CombatEndedEvent`                  | VersatiaRpg-Combat   | after a player left combat mode                | [Events](/experimental/plugins/rpg/combat#events) |
+| `DodgeEvent`                        | VersatiaRpg-Combat   | before a player dodges                         | [Events](/experimental/plugins/rpg/combat#events) |
+| `DodgedEvent`                       | VersatiaRpg-Combat   | after a player dodged                          | [Events](/experimental/plugins/rpg/combat#events) |
 | `SkillUseEvent`                     | VersatiaRpg-Skills     | before a player uses a skill that is ready | [Events](/experimental/plugins/rpg/skills#events) |
 | `SkillUsedEvent`                    | VersatiaRpg-Skills     | after a player used a skill | [Events](/experimental/plugins/rpg/skills#events) |
 | `SkillGrantedEvent`                 | VersatiaRpg-Skills     | after a player learned a skill | [Events](/experimental/plugins/rpg/skills#events) |
