@@ -114,7 +114,7 @@ cooldown-model: myrpg:skills/whirlwind_cooling
   roar be used mid-jump on a server that keeps every other skill on the ground.
 
 A reload of that plugin (`/versatia reload myrpg`) reads them again. Every line of a skill's lore, and
-every line another plugin adds below it, takes the style `skillLore` (grey, not italic), and a skill's name in a message the style `skill` if you
+every line another plugin adds above or below it, takes the style `skillLore` (grey, not italic), and a skill's name in a message the style `skill` if you
 define one, in `plugins/VersatiaCore/styles.yml`.
 
 ## Messages {/* #messages */}
