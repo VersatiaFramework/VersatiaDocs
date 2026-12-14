@@ -55,6 +55,7 @@ dodge:
   only-in-combat: true
   in-air: false
   strength: 0.9
+  scale-with-speed: true
   lift: 0.25
   cooldown: 1s
 ```
@@ -64,6 +65,8 @@ dodge:
   players can still start sneaking while they walk.
 - `in-air` lets a player dodge off the ground too.
 - `strength` is the speed of the leap and `lift` how high it carries, both in blocks per tick.
+- `scale-with-speed` multiplies `strength` by how fast the player moves against vanilla's walk: a player
+  slowed by 20% leaps 20% shorter, one 50% faster leaps 50% further. Sprinting does not count.
 - `cooldown` is the time before the same player dodges again; `0s` for none.
 
 A dodge costs nothing by itself; a plugin of yours may give it a cost.

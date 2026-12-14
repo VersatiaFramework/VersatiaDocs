@@ -85,7 +85,8 @@ class DodgeCost(private val messages: Messages) : Listener {
 ```
 
 `DodgeEvent` also changes the leap: `direction` (flat, of length 1), `strength` and `lift`, in blocks per
-tick, the server's settings at first.
+tick, the server's settings at first (`strength` already multiplied by the player's movement speed over
+vanilla's when the server scales it).
 
 ## Events {/* #events */}
 
