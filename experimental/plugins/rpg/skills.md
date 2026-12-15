@@ -187,7 +187,7 @@ All of it, cooldowns included, is in the database, so a cooldown goes on while t
 | `SkillUseEvent` | before a player uses a skill that is ready | deny it with a reason the player reads, set its `level`, change its `cooldown` |
 | `SkillUsedEvent` | after a player used a skill | play a sound, count it for a quest |
 | `SkillGrantedEvent`, `SkillRevokedEvent` | after a player learned or forgot a skill | tell them where it is |
-| `SkillIconShowEvent` | before a skill's icon shows on a player's bar | add lines above or below its lore |
+| `SkillIconShowEvent` | before a skill's icon shows on a player's bar | add lines above or below its lore, set its `name` or `model` |
 
 `SkillUseEvent` is where a server's own plugin adds what VersatiaRpg-Skills leaves out, such as a cost
 in energy and a level growing with the player's. Another listener may still deny the use, so the cost
@@ -207,7 +207,8 @@ class SkillRules(private val energy: Energy, private val messages: Messages) : L
 ```
 
 `SkillIconShowEvent` puts on the icon what a plugin keeps about a skill, such as a proficiency of the
-server's own: `lines` go below the skill's lore and `linesAbove` above it. Once that changes, the plugin calls `skills.refresh(player)`:
+server's own: `lines` go below the skill's lore and `linesAbove` above it. A listener may also
+set another `name`, such as the skill's own in the colour of that proficiency, or another `model`. Once what it shows changes, the plugin calls `skills.refresh(player)`:
 
 ```kotlin
 class ProficiencyLines(private val ranks: Ranks, private val messages: Messages) : Listener {
