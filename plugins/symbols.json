@@ -2986,7 +2986,7 @@
       "kind": "class",
       "artifact": "VersatiaModule-ItemViews",
       "signature": "data class ItemLook",
-      "summary": "What a view shows of an item instead of its own: its `name` and the lines of its `lore`, each null to keep the item's own."
+      "summary": "What a view shows of an item instead of its own: its `name`, the lines of its `lore` and its `tooltipStyle`, the id of the tooltip's frame and background in the server's resource pack (`rpg:unusable` for the sprites `tooltip/unusable_frame` and `tooltip/unusable_background` of `rpg`); each null to keep the item's own."
     },
     {
       "name": "ItemView",
@@ -3243,12 +3243,42 @@
       "summary": "After the columns of `regions` of `layer` of `world` changed: a shape filled, cut or deleted."
     },
     {
+      "name": "AssignResult",
+      "package": "dev.versatia.rpg.characters",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "enum class AssignResult",
+      "entries": [
+        {
+          "name": "ASSIGNED",
+          "summary": "The class was given."
+        },
+        {
+          "name": "UNKNOWN_CLASS",
+          "summary": "`classes` of config.yml does not list it."
+        },
+        {
+          "name": "HAS_CLASS",
+          "summary": "The character has a class already and `admin` was not set."
+        },
+        {
+          "name": "NO_CHARACTER",
+          "summary": "The character is gone: it was deleted."
+        },
+        {
+          "name": "DENIED",
+          "summary": "A plugin denied `CharacterClassAssignEvent``dev.versatia.rpg.characters.event.CharacterClassAssignEvent`."
+        }
+      ],
+      "summary": "What `Characters.assignClass` did."
+    },
+    {
       "name": "Character",
       "package": "dev.versatia.rpg.characters",
       "kind": "class",
       "artifact": "VersatiaRpg-Characters",
       "signature": "data class Character",
-      "summary": "A character of a player, in the slot of its class: made the first time the player plays the class, kept until an admin deletes it."
+      "summary": "A character of a player, in one of their numbered slots: made the first time the player plays the slot, kept until an admin deletes it."
     },
     {
       "name": "Characters",
@@ -3266,12 +3296,62 @@
       "signature": "class CharactersPlugin : VersatiaPlugin()"
     },
     {
+      "name": "ClearResult",
+      "package": "dev.versatia.rpg.characters",
+      "kind": "enum",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "enum class ClearResult",
+      "entries": [
+        {
+          "name": "CLEARED",
+          "summary": "The class was taken away."
+        },
+        {
+          "name": "NO_CLASS",
+          "summary": "The character has no class."
+        },
+        {
+          "name": "NO_CHARACTER",
+          "summary": "The character is gone: it was deleted."
+        },
+        {
+          "name": "DENIED",
+          "summary": "A plugin denied `CharacterClassClearEvent``dev.versatia.rpg.characters.event.CharacterClassClearEvent`."
+        }
+      ],
+      "summary": "What `Characters.clearClass` did."
+    },
+    {
+      "name": "CharacterClassAssignEvent",
+      "package": "dev.versatia.rpg.characters.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "class CharacterClassAssignEvent : DeniableCharacterEvent()",
+      "summary": "Before `character` is given the class `classId`: `player` is its player when they are online, null otherwise, and `admin` tells that an admin changes a class it already has."
+    },
+    {
+      "name": "CharacterClassAssignedEvent",
+      "package": "dev.versatia.rpg.characters.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "class CharacterClassAssignedEvent : Event()",
+      "summary": "After `character`'s class changed: `previous` is the class it had before, null for a character that had none, and `CharacterClassAssignedEvent.character`'s `classId` is the class it has now, null once the class was taken away."
+    },
+    {
+      "name": "CharacterClassClearEvent",
+      "package": "dev.versatia.rpg.characters.event",
+      "kind": "class",
+      "artifact": "VersatiaRpg-Characters",
+      "signature": "class CharacterClassClearEvent : DeniableCharacterEvent()",
+      "summary": "Before `character` loses its class, which it has: `player` is its player when they are online, null otherwise."
+    },
+    {
       "name": "CharacterCreateEvent",
       "package": "dev.versatia.rpg.characters.event",
       "kind": "class",
       "artifact": "VersatiaRpg-Characters",
       "signature": "class CharacterCreateEvent : DeniableCharacterEvent()",
-      "summary": "Before `player` gets a character of `classId` in its free slot, as the first step of playing it."
+      "summary": "Before `player` gets a character in their free `slot`, as the first step of playing it."
     },
     {
       "name": "CharacterCreatedEvent",
@@ -3319,7 +3399,7 @@
       "kind": "class",
       "artifact": "VersatiaRpg-Characters",
       "signature": "class CharacterSkinChangeEvent : Event(), Cancellable",
-      "summary": "Before `player` takes the skin of `look`, a look of the skins folder: the class of `character`, or `none` while they play no character (null)."
+      "summary": "Before `player` takes the skin of `look`, a look of the skins folder: the class of `character`, `unclassed-look` of config.yml while it has none, or `none` while they play no character (null)."
     },
     {
       "name": "CharacterSlotShowEvent",
@@ -3327,7 +3407,7 @@
       "kind": "class",
       "artifact": "VersatiaRpg-Characters",
       "signature": "class CharacterSlotShowEvent : Event(), Cancellable",
-      "summary": "Before `player`, in the lobby, is shown the mannequin of their slot of `classId`: `character` in it, or null for a free slot."
+      "summary": "Before `player`, in the lobby, is shown the mannequin of their `slot`: `character` in it, or null for a free slot."
     },
     {
       "name": "DeniableCharacterEvent",
@@ -3492,12 +3572,36 @@
       "summary": "After the money of `player` changed from `before` to `after`, through any call of `Economy` or `/economy`."
     },
     {
+      "name": "ItemEquipmentHook",
+      "package": "dev.versatia.rpg.items",
+      "kind": "fun interface",
+      "artifact": "VersatiaRpg-Items",
+      "signature": "interface ItemEquipmentHook",
+      "summary": "The equipment items show on the body, added with `Items.addEquipmentHook`, such as a copy of their type's decorated for their tier."
+    },
+    {
+      "name": "ItemModelHook",
+      "package": "dev.versatia.rpg.items",
+      "kind": "fun interface",
+      "artifact": "VersatiaRpg-Items",
+      "signature": "interface ItemModelHook",
+      "summary": "The model of items, added with `Items.addModelHook`, such as a copy of their type's that moves for their tier."
+    },
+    {
       "name": "ItemNameHook",
       "package": "dev.versatia.rpg.items",
       "kind": "fun interface",
       "artifact": "VersatiaRpg-Items",
       "signature": "interface ItemNameHook",
       "summary": "A change to the name of items, added with `Items.addNameHook`."
+    },
+    {
+      "name": "ItemParameter",
+      "package": "dev.versatia.rpg.items",
+      "kind": "interface",
+      "artifact": "VersatiaRpg-Items",
+      "signature": "interface ItemParameter",
+      "summary": "A value items may be made with beside the parameters of their type, such as `quality:3` in `/items give`, added with `Items.addParameter`."
     },
     {
       "name": "ItemPart",
@@ -3522,6 +3626,14 @@
       "artifact": "VersatiaRpg-Items",
       "signature": "interface ItemScopeHook",
       "summary": "A style around the whole lore of items, added with `Items.addScopeHook`, such as their tier's: a scope of the server's styles whose names (heading, label, accent) apply inside it, and whose own style the lines take beneath their own."
+    },
+    {
+      "name": "ItemTooltipStyleHook",
+      "package": "dev.versatia.rpg.items",
+      "kind": "fun interface",
+      "artifact": "VersatiaRpg-Items",
+      "signature": "interface ItemTooltipStyleHook",
+      "summary": "The tooltip style of items, added with `Items.addTooltipStyleHook`, such as their tier's: a frame and a background of the server's resource pack."
     },
     {
       "name": "ItemType",

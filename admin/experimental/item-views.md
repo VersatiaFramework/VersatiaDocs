@@ -6,7 +6,7 @@ description: Installing the ItemViews module, which shows items to each player a
 
 # ItemViews module
 
-The ItemViews module lets plugins show their items to each player apart: a requirement in red for
+The ItemViews module lets plugins show their items to each player apart: a requirement in red or a warning frame for
 a player who misses it, a price in a shop's window. It changes only what each player sees; the
 items on the server, in chests and in the database stay as they are. On its own the module does
 nothing: the plugins that use it say what their items show, such as

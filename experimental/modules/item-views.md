@@ -7,7 +7,7 @@ description: How a plugin shows its items differently to each player, with the w
 # ItemViews module
 
 The ItemViews module shows items to each player apart. Your plugin registers a view for its items,
-and the module renders their name and lore for every player in the packets that player receives:
+and the module renders their name, lore and tooltip style for every player in the packets that player receives:
 a requirement in red for a player who misses it, a price in a shop's window, the owner of a ticket.
 The items on the server never change, so a player who drops, trades or stores an item hands over
 the item, not what they saw of it.
@@ -64,8 +64,11 @@ class TicketView(private val views: ItemViews, private val messages: Messages, p
 }
 ```
 
-An `ItemLook` replaces the item's `name`, its `lore`, or both; null for either keeps the item's
-own, and a null look shows the item as it is. A view goes into the player's inventory, their cursor,
+An `ItemLook` replaces the item's `name`, its `lore`, its `tooltipStyle`, or several of them; null for
+any keeps the item's own, and a null look shows the item as it is. The tooltip style is the id of a
+frame and background of the server's resource pack: `Key.key("shop", "sold")` shows the sprites
+`assets/shop/textures/gui/sprites/tooltip/sold_frame.png` and `sold_background.png` around the
+tooltip, for that player only. A view goes into the player's inventory, their cursor,
 the windows they open and the results of merchants' trades. Implementations of `ItemView` are named
 after the items they show and end in `View`.
 
@@ -142,8 +145,8 @@ inventory a player already has open renders it again at once.
 
 ## Corner cases {/* #corner-cases */}
 
-- **A creative player** sends back the item they were shown; the module puts the item's own name
-  and lore back before the server takes it, so a look never lands in an item.
+- **A creative player** sends back the item they were shown; the module puts the item's own name,
+  lore and tooltip style back before the server takes it, so a look never lands in an item.
 - **The items on the server carry no look.** Code that reads an item's lore on the server reads the
   item's own; a hover over an item in chat, an item frame and an item on the ground show it too.
 - **A merchant's trades** show their results through the views; their costs stay as they are, since

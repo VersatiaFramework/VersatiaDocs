@@ -90,6 +90,16 @@ items:
 is lower-case letters, digits, `_`, `-` or `.`. A model or equipment naming an optional parameter an item
 was made without is left out, and the item shows its material's own.
 
+`parameter-defaults` in `config.yml` gives the value of a required parameter left out, so that
+`/items give Steve shadow_helmet_1` gives one at level 0; without a default the command refuses:
+
+```yaml title="plugins/VersatiaRpg-Items/config.yml"
+parameter-defaults:
+  upgradeLevel: 0
+```
+
+Other plugins may add parameters of their own, which the command suggests with their values.
+
 ## Sets of items {/* #sets-of-items */}
 
 A set is several types given together by one command, such as the four parts of an armor. Under `sets` in
@@ -103,7 +113,7 @@ sets:
 `/items give Steve set_mage upgradeLevel:6` gives one of each, every part made with `upgradeLevel` 6; with an
 amount, `/items give Steve set_mage 2 upgradeLevel:6`, two of each. A set takes the parameters of its types:
 
-- **A parameter any type of the set requires is required of the set**, and the command refuses without it.
+- **A parameter any type of the set requires is required of the set**, and the command refuses without it unless it has a default.
 - **A name several types share is one parameter**: the value goes to every type that has a parameter of that name.
 - **A name no type of the set has** is refused, the parameters of the set named in the reply.
 
@@ -123,18 +133,24 @@ lore:
   order: [description, space, stats, space, requirements]
   hidden-stats: [minecraft:attack_speed]
   unusable: requirements
+  unusable-tooltip: ''
+  decimal-separator: '.'
+  decimals:
+    minecraft:
+      attack_damage: 1
 ```
 
 `order` lists the parts of the lore, top to bottom: `description` (the type's, then the item's own,
-which a plugin may give it), `stats`, `requirements`, and the parts other plugins add under their
+which a plugin may give it), `stats`, `requirements`, `unusable`, and the parts other plugins add under their
 names, which stay empty while no plugin adds them. The part
 `stats` opens with what the item is: the line of its slot, `lore.kind.<slot>` (`Weapon` for `hand`,
-`Helmet` for `head`), or the type's own, `item.<id>.kind`; leave a slot out for no such line. In the
+`Helmet` for `head`), or the type's own, `item.<id>.kind`; write `""` for no such line. In the
 line of a stat, `{value}` is what the item gives and `{percent}` the same times 100, for a fraction
 such as `minecraft:knockback_resistance` (`+{percent}%` reads `+10%`). `space` is an
 empty line that shows only between two parts with lines; `force-space` one that always shows.
-`hidden-stats` are stats an item gives without a line in its lore. The texts, a header over a part
-(`lore.header.<part>`, shown only over a part with lines), the line of a stat and those of the
+`hidden-stats` are stats an item gives without a line in its lore. A number shows up to two decimals
+after `decimal-separator`; a stat under `decimals` always shows exactly as many as it says. The texts, a header over a part
+(`lore.header.<part>`, shown only over a part with lines, `""` for none), the line of a stat and those of the
 requirements, are in `messages/items.yml`. Every line takes the style `itemLore` of
 [the server's styles](../../messages.md#styles), grey and upright by default.
 
@@ -157,6 +173,41 @@ unmetRequirement:
   label: "<red>"
   accent: "<dark_red>"
 ```
+
+### An item a player cannot use {/* #an-item-a-player-cannot-use */}
+
+With the ItemViews module, `unusable: frame` leaves the item's lines as they are and puts the warning
+around them: the requirements the player misses are marked as with `requirements`, the tooltip takes
+the style `unusable-tooltip`, the name ends in `lore.unusable-name-suffix` of the messages, and the part
+`unusable`, where you put it into `order`, is the line `lore.unusable-notice`:
+
+```yaml title="plugins/VersatiaRpg-Items/config.yml"
+lore:
+  order: [description, space, stats, space, requirements, space, unusable]
+  unusable: frame
+  unusable-tooltip: rpg:unusable
+```
+
+A tooltip style is a frame and a background of the server's resource pack: `rpg:unusable` is
+`assets/rpg/textures/gui/sprites/tooltip/unusable_frame.png` and `unusable_background.png`. A player
+whose pack lacks them sees the missing texture, so leave `unusable-tooltip` at `''` without such a pack.
+
+### Requirements met and missed {/* #requirements-met-and-missed */}
+
+Each requirement has three texts: `met` and `unmet`, as the player looking at the item meets it, with the
+ItemViews module, and `neutral`, in the lore every player reads, without it. `{missing}` is what
+the player misses, 7 levels or 5 of a stat:
+
+```yaml title="plugins/VersatiaRpg-Items/messages/items.yml"
+lore:
+  requirement:
+    level:
+      neutral: "<label>Level:</label> {level}"
+      met: "<green>✔ Level: {level}</green>"
+      unmet: "✖ Level: {level} ({missing} more)"
+```
+
+One text in place of the three, `level: "<label>Level:</label> {level}"`, serves them all.
 
 ## In dialogues {/* #in-dialogues */}
 
@@ -209,6 +260,7 @@ A choice whose `give` or `take` refuses shows with the reason under it, `dialogu
   gave.
 
 - **An item whose type `items.yml` no longer has** keeps its look and gives nothing.
+- **What a player misses of a stat** is rounded up, so `{missing}` never reads 0; for a class it is empty.
 - **Installing or removing the ItemViews module** needs nothing more: an item takes the lore of the
   new way the next time it is touched, as at a reload.
 - **A worn item whose requirements stop being met while the inventory is full** stays on: it gives

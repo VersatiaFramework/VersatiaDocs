@@ -34,7 +34,10 @@ class Rewards(private val items: Items) {
 
 An item keeps the id of its type in its data, and the values of the type's parameters it was made with
 (`items.create("shadow_helmet_1", 1, mapOf("upgradeLevel" to "8"))`), which fill its model and equipment and
-`items.parametersOf(item)` reads (`{upgradeLevel=8}`);
+`items.parametersOf(item)` reads (`{upgradeLevel=8}`); a required one left out takes its default from
+`parameter-defaults` of `config.yml`.
+`items.addParameter(plugin, "quality", QualityParameter())` adds a parameter of your plugin's, an `ItemParameter`
+that names its values and the types it applies to, and writes the value to the item itself. Of an item,
 its name, lore, model and material follow the type and are
 given again whenever the item is touched. Its material's own attributes are gone, their effect too: the
 item gives only what `statsOf(item)` says, in its type's slot. `canUse(player, item)` tells whether the
@@ -127,6 +130,33 @@ tier4:
   heading: "<gradient:#e335d5:#e962de>"
 ```
 
+A tooltip style hook gives an item a frame and a background of the server's resource pack around its
+tooltip, such as its tier's; null leaves the item as it is, and of several hooks giving a style, the one added last
+wins:
+
+```kotlin
+items.addTooltipStyleHook(plugin) { item, _ ->
+    item.persistentDataContainer.get(tier, PersistentDataType.INTEGER)?.let { Key.key("rpg", "tier_$it") }
+}
+```
+
+The style `rpg:tier_4` is the sprites `assets/rpg/textures/gui/sprites/tooltip/tier_4_frame.png` and
+`tier_4_background.png`. It works without the ItemViews module too. Where the server's admin chose
+`unusable: frame`, an item the player cannot use shows the server's own style instead.
+
+An equipment hook changes what a worn item shows on the body, such as a copy of its type's `equipment` decorated
+for its tier. It runs on the server thread and gets the equipment of the type, as the hooks added before changed it:
+
+```kotlin
+items.addEquipmentHook(plugin) { item, equipment ->
+    item.persistentDataContainer.get(tier, PersistentDataType.INTEGER)?.let { Key.key("${equipment.asString()}_tier_$it") }
+}
+```
+
+The resource pack needs every equipment a hook can give: a worn item whose equipment it lacks shows nothing.
+
+A model hook, `items.addModelHook(plugin) { item, model -> ... }`, does the same to the `model` of an item.
+
 ```kotlin
 class PricePart(private val messages: Messages) : ItemPart {
     override fun lines(item: ItemStack, view: LoreView): List<Component> {
@@ -162,7 +192,7 @@ lore they see follows.
 
 - **A part of the lore ends in `Part`** (`TierPart`), **a kind of requirement in `Requirement`**
   (`RankRequirement`), each named after what it shows or asks for.
-- **Add parts, name hooks and kinds of requirement as your plugin starts**, in a
+- **Add parts, hooks and kinds of requirement as your plugin starts**, in a
   `PLUGIN_START_ONLY` function, so that the first lore rendered already has them.
 - **Keep your values in the item's persistent data under your plugin's own key**
   (`NamespacedKey(plugin, "tier")`), written at `ItemCreateEvent` or by your plugin's own action, so
@@ -189,5 +219,5 @@ name of an item as players read it, works in every plugin's texts, with or witho
   `items.yml` naming it fails.
 - **The stats an item requires** are read without what items give, so that no item can be worn on the
   stats it gives itself.
-- **With the ItemViews module an item on the server holds no lore**, only its name: code that reads
+- **With the ItemViews module an item on the server holds no lore**, only its name and tooltip style: code that reads
   `lore()` of an item of a type gets nothing.
