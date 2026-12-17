@@ -102,9 +102,11 @@ skills:
 
 The id, `whirlwind`, names the skill on the server: lower-case letters, digits, `_` and `-`, and one
 plugin owns it. `skill.<id>.name` is required, `skill.<id>.lore` optional; in the icon, `material` is
-required, and `model`, `cooldown-model` and `unusable-model`, models of the server's resource pack, are
-optional. Without a `cooldown-model`, the skill cools down under the server's common cooldown icon; the
-`unusable-model` shows on a ready skill while [`equipped`](#what-a-skill-answers) answers `false`. A reload of your
+required, and `model`, `cooldown-model`, `unusable-model`, `unaffordable-model` and `active-model`, models of the
+server's resource pack, are optional. Without a `cooldown-model`, the skill cools down under the server's common
+cooldown icon; the `unusable-model` shows on a ready skill while [`equipped`](#what-a-skill-answers) answers `false`,
+the `unaffordable-model` while `affordable` does, and the `active-model` while the skill is switched on or its use
+lasts. A reload of your
 plugin reads all of them again, and a mistake in them fails its start or its reload. The API is in the
 package `dev.versatia.rpg.skills`.
 
@@ -128,6 +130,8 @@ use-in-air: true
 | `cooldown` | how long the skill cools down after each use; a listener of `SkillUseEvent` may change it for one use |
 | `use(use)` | the skill itself, called on the server thread once it is ready and no listener denied it |
 | `equipped(player)` | whether the player holds what the skill needs, `true` unless the skill says otherwise; while `false`, the icon of the ready skill shows `unusable-model`. It changes the look only: a listener of `SkillUseEvent` keeps the skill from being used. Asked several times a second, so it only reads |
+| `affordable(player)` | whether the player has what a use costs, such as its energy, `true` unless the skill says otherwise; while `false`, the icon of the ready skill shows `unaffordable-model`, unless `unusable-model` shows already. It changes the look only and is asked as `equipped` is |
+| `lasting(player)` | how long the player's last use still lasts, `null` unless the skill says otherwise; while it lasts, the icon counts its seconds and shows `active-model` |
 
 What `use` holds:
 

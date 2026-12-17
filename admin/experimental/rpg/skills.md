@@ -104,11 +104,12 @@ cooldown-model: myrpg:skills/whirlwind_cooling
 ```
 
 - `material` is the Minecraft item the icon is made of; the icon gives none of its attributes.
-- `model`, `cooldown-model` and `unusable-model`, all optional, are models of your resource pack,
-  `namespace:path`, for the icon ready, cooling down and ready while the player does not hold what the skill
-  needs, such as the weapon of its kind (only skills that need something use it). Without a `cooldown-model`,
-  the skill cools down under `cooldown-icon` of VersatiaRpg-Skills; without an `unusable-model`, the icon
-  stays as ready.
+- `model`, `cooldown-model`, `unusable-model`, `unaffordable-model` and `active-model`, all optional, are
+  models of your resource pack, `namespace:path`, for the icon ready, cooling down, ready while the player
+  does not hold what the skill needs, such as the weapon of its kind, ready while the player lacks what a use
+  costs, such as energy, and while the skill is switched on or its use lasts (only skills that need, cost or
+  last something use these). Without a `cooldown-model`, the skill cools down under `cooldown-icon` of
+  VersatiaRpg-Skills; without any of the others, the icon stays as ready.
 - `use-underwater` and `use-in-air`, both optional, decide for this skill alone whether players may use it
   under water and in the air, whatever `config.yml` of VersatiaRpg-Skills says: `use-in-air: true` lets a
   roar be used mid-jump on a server that keeps every other skill on the ground.
