@@ -30,12 +30,12 @@ else changes for them until they create one, which starts with what you give it
 ## Classes {/* #classes */}
 
 ```yaml title="plugins/VersatiaRpg-Characters/config.yml"
-classes: [warrior, mage, archer]
+classes: [warrior, mage, hunter]
 ```
 
 `classes` lists the class ids, one character slot each, in the order players see them: lower-case
-letters, digits, `_` and `-`, at least one, none twice, and never `none`, the look of a player with no
-character ([Skins](#skins)). Removing a class keeps its characters, which nobody can play until it is
+letters, digits, `_` and `-`, none twice, and never `none`, the look of a player with no
+character ([Skins](#skins)). The plugin ships no class: until you list yours, characters have none. Removing a class keeps its characters, which nobody can play until it is
 back. `/versatia reload characters` applies a change.
 
 ## The start of a new character {/* #the-start-of-a-new-character */}
@@ -196,7 +196,7 @@ start or the reload, naming it:
 class:
   warrior: "Warrior"
   mage: "Mage"
-  archer: "Archer"
+  hunter: "Hunter"
 ```
 
 The sentences players read when another plugin stops a character from being created or played come
