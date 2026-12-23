@@ -176,7 +176,7 @@ wears the default one. Another plugin may give players another look, a holiday's
 names the looks, which go under `looks` like a class's.
 
 The skin goes on when a player joins or changes character. After a player's rank changes,
-`/characters skin refresh <player>` puts it on at once, on their mannequins in the lobby too, and says
+`/characters skin refresh [player]` puts it on at once, on their mannequins in the lobby too, and says
 which look and rank they wear;
 `/versatia reload characters` applies the edited files to everyone online.
 
@@ -211,11 +211,13 @@ player of the message plays, as `class:` gives it, and nothing in the lobby.
 |---|---|---|---|
 | `/character` | `versatia.characters.command.character` | everyone | lists the player's slots, with buttons to play or create |
 | `/character play <class>` | the same | everyone | plays the character of the class, creating it in its free slot |
-| `/characters <player>` | `versatia.characters.command.characters` | operators | lists a player's characters, online or not |
-| `/characters delete <player> <class>` | the same | operators | deletes a character |
+| `/characters [player]` | `versatia.characters.command.characters` | operators | lists a player's characters, online or not |
+| `/characters delete [player] <class>` | the same | operators | deletes a character |
 | `/characters start ...` | the same | operators | shows and sets the start of new characters ([The start of a new character](#the-start-of-a-new-character)) |
 | `/characters lobby ...` | the same | operators | shows and sets the lobby and the mannequins of the selection screen ([The lobby](#the-lobby)) |
-| `/characters skin refresh <player>` | the same | operators | puts the player's skin on again, and their mannequins' in the lobby, and says which look and rank they wear ([Skins](#skins)) |
+| `/characters skin refresh [player]` | the same | operators | puts the player's skin on again, and their mannequins' in the lobby, and says which look and rank they wear ([Skins](#skins)) |
+
+A `[player]` left out is you; the console names one.
 
 ## Character data {/* #character-data */}
 

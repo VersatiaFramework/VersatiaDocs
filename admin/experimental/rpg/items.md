@@ -245,7 +245,9 @@ A choice whose `give` or `take` refuses shows with the reason under it, `dialogu
 | Command | Permission | Default | Does |
 |---|---|---|---|
 | `/items list` | `versatia.items.command.items` | operators | lists the types and the sets of `items.yml` |
-| `/items give <player> <type or set> [amount] [name:value...]` | the same | operators | gives items of a type, or of every type of a set; what the inventory cannot hold drops at the player's feet |
+| `/items give [player] <type or set> [amount] [name:value...]` | the same | operators | gives items of a type, or of every type of a set; what the inventory cannot hold drops at the player's feet |
+
+A `[player]` left out is you; the console names one.
 
 ## Corner cases {/* #corner-cases */}
 

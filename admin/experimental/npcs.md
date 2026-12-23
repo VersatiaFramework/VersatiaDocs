@@ -61,7 +61,7 @@ Citizens, which `/npc list` shows.
 | `/npcs skin clear` | takes that skin off |
 | `/npcs dialogue set <id>` | makes the selected NPC speak a dialogue ([Dialogues](#dialogues)) |
 | `/npcs dialogue clear` | makes it speak none |
-| `/npcs dialogue reset <player> <id>` | an online player starts that dialogue anew, with every character of theirs and every NPC |
+| `/npcs dialogue reset [player] <id>` | an online player, you without a name, starts that dialogue anew, with every character of theirs and every NPC |
 | `/npcs place` | right clicks with the tool move the selected NPC |
 | `/npcs route edit` | right clicks with the tool edit the selected NPC's route |
 | `/npcs route add [here] [position]` | adds a point at the block you look at, or where you stand with `here`, last or at a position |

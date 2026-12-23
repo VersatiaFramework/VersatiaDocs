@@ -125,13 +125,15 @@ light paper.
 | Command | Permission | Default | Does |
 |---|---|---|---|
 | `/quest` | `versatia.quests.command.quest` | everyone | opens your journal |
-| `/quests start <player> <quest> [start]` | `versatia.quests.command.quests` | operators | starts a quest anew, at a start objective |
-| `/quests next <player> <quest> <objective>` | the same | operators | moves it to an objective it leads to, or any ending |
-| `/quests back <player> <quest> <objective>` | the same | operators | moves it back to an objective leading to the one it is at |
-| `/quests complete <player> <quest>` | the same | operators | completes its objective, when its conditions are met |
-| `/quests finish\|fail <player> <quest>` | the same | operators | ends it at its first finish or fail |
-| `/quests remove <player> <quest>` | the same | operators | forgets it, so the player may start it again |
-| `/quests list <player>` | the same | operators | lists the quests of a player online |
+| `/quests start [player] <quest> [start]` | `versatia.quests.command.quests` | operators | starts a quest anew, at a start objective |
+| `/quests next [player] <quest> <objective>` | the same | operators | moves it to an objective it leads to, or any ending |
+| `/quests back [player] <quest> <objective>` | the same | operators | moves it back to an objective leading to the one it is at |
+| `/quests complete [player] <quest>` | the same | operators | completes its objective, when its conditions are met |
+| `/quests finish\|fail [player] <quest>` | the same | operators | ends it at its first finish or fail |
+| `/quests remove [player] <quest>` | the same | operators | forgets it, so the player may start it again |
+| `/quests list [player]` | the same | operators | lists the quests of a player online |
+
+A `[player]` left out is you; the console names one.
 
 With VersatiaRpg-Characters the commands reach the character a player plays now; a player in the lobby
 has no quests.
